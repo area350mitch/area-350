@@ -61,5 +61,5 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 function trouble(e) { if (window.S_READY) return; const m = document.getElementById('lmsg'), gl = document.createElement('canvas').getContext('webgl2'); m.textContent = gl ? 'The game could not start: '+(e && (e.message || e.reason?.message) || 'a file did not load')+'.' : 'This browser cannot show 3D graphics. Try Chrome on your phone or computer.'; }
 addEventListener('error', trouble, true); addEventListener('unhandledrejection', trouble);
 </script>
-<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script><script src="life.js"></script><script src="more.js"></script><script src="room.js"></script>
+<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script><script src="life.js"></script><script src="more.js"></script><script src="room.js"></script><script src="sky.js"></script>
 </body></html>
