@@ -21,14 +21,14 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #mapbox{position:relative;overflow:hidden;min-height:0}#mapcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:8px}#zoom .b{width:52px;font-size:22px}
 #hits{position:absolute;left:10px;right:10px;top:6px;max-height:70%;overflow:auto;background:#fffaf0;border-radius:12px;box-shadow:0 6px 24px #0005}#hits button{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-bottom:1px solid #dccfb9;padding:10px 14px;color:#23180d}#hits p{margin:0;padding:12px 14px}
 #map footer{background:#fffaf0;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}#map footer p{margin:0 0 8px}#map footer div{display:flex;gap:8px;flex-wrap:wrap}#map small{display:block;margin-top:8px;color:#5c4a38}#map small a{color:inherit}
-@media(max-height:480px){#side{top:10px;right:142px;grid-auto-flow:column}#mini{width:96px;height:96px}#toast{top:64px}#door{bottom:auto;top:calc(10px + env(safe-area-inset-top))}}
+@media(max-height:480px){#side{top:calc(10px + env(safe-area-inset-top));right:calc(118px + env(safe-area-inset-right));grid-template-columns:repeat(3,auto)}#top{max-width:38%}#mini{width:96px;height:96px}#toast{top:64px}#door{bottom:auto;top:calc(10px + env(safe-area-inset-top))}}
 </style></head>
 <body>
 <canvas id="gl" aria-label="Colorado, from behind your truck"></canvas>
 <div id="ui" class="car" hidden>
 <div id="top"><button id="next" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M12 2l7 19-7-5-7 5z"/></svg><span><span id="nextn">Where to?</span><small id="nextd">Tap for the map</small></span></button><p id="where"></p></div>
 <button id="mini" aria-label="Open the map"><canvas width="236" height="236"></canvas></button>
-<div id="side"><button class="b" id="auto" aria-pressed="false">Auto</button><button class="b" id="cam">Camera</button><button class="b" id="time">Day</button><button class="b" id="reset">Reset</button></div>
+<div id="side"><button class="b" id="auto" aria-pressed="false">Auto</button><button class="b" id="cam">Camera</button><button class="b" id="time">Day</button><button class="b" id="reset">Reset</button><button class="b" id="sound">Sound on</button><button class="b" id="horn">Horn</button></div>
 <div id="speed"><b id="mph">0</b>mph</div>
 <div id="pad"><i></i></div>
 <div id="acts"><button id="brake">Brake</button><button id="gas">Gas</button><button id="jump" hidden>Jump</button><button id="run" hidden>Run</button></div>
@@ -42,5 +42,5 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 function trouble(e) { if (window.S_READY) return; const m = document.getElementById('lmsg'), gl = document.createElement('canvas').getContext('webgl2'); m.textContent = gl ? 'The game could not start: '+(e && (e.message || e.reason?.message) || 'a file did not load')+'.' : 'This browser cannot show 3D graphics. Try Chrome on your phone or computer.'; }
 addEventListener('error', trouble, true); addEventListener('unhandledrejection', trouble);
 </script>
-<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script>
+<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script><script src="life.js"></script>
 </body></html>

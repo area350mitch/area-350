@@ -1,7 +1,7 @@
 # Area 350: Colorado
 A one-player driving game on the real map of Colorado. Open `index.html` from a web address (GitHub Pages).
 
-- `index.html` screen layout, `game.js` driving, walking and map, `world.js` loads the real map, `engine.js` drawing and the truck's outside shape, `places.json` town list.
+- `index.html` screen layout, `game.js` driving, walking and map, `world.js` loads the real map, `life.js` other cars, the home garage and sound, `engine.js` drawing and the truck's outside shape, `places.json` town list.
 - Nothing personal is in this project. Your position and home are saved only in your own browser.
 - Road widths and some building heights are typical values, not measured. Trees stand where the aerial photo shows dark green.
 
