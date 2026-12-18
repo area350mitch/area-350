@@ -66,22 +66,22 @@ class Gfx {
       uniform mat4 uVP,uM,uSVP; out vec3 w,nn,cc,lp; out vec4 sp;
       void main(){ vec4 q=uM*vec4(p,1.); w=q.xyz; lp=p; nn=mat3(uM)*n; cc=c; sp=uSVP*(q+vec4(normalize(mat3(uM)*n+vec3(0,1e-4,0))*.04,0.)); gl_Position=uVP*q; }`,
       `#version 300 es
-      precision highp float; precision highp sampler2DShadow; uniform sampler2D uPhoto,uTree; uniform float uTS; uniform vec2 uOrg; uniform int uPh;
+      precision highp float; precision highp sampler2DShadow; uniform sampler2D uPhoto,uTree; uniform float uTS; uniform vec2 uOrg; uniform int uPh,uQ;
       in vec3 w,nn,cc,lp; in vec4 sp; out vec4 o;
       uniform vec3 uCam,uSunC,uAmb,uGnd,uHeadP,uHeadD,uTint; uniform vec2 uFog; uniform float uWin,uAlpha,uEmit,uHead,uGloss,uTintK; uniform int uMode; uniform sampler2DShadow uShadow;
       ${SKY_GLSL}
       float shade(){ vec3 q=sp.xyz/sp.w*.5+.5; if(q.z>1.||any(lessThan(q.xy,vec2(.01)))||any(greaterThan(q.xy,vec2(.99)))) return 1.;
-        float s=0.,t=1./1536.; for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++) s+=texture(uShadow,vec3(q.xy+vec2(i,j)*t*1.2,q.z-.0006)); s/=9.;
+        if(uQ==0) return texture(uShadow,vec3(q.xy,q.z-.0008)); float s=0.,t=1./1536.; if(uQ==1){ for(int i=0;i<4;i++) s+=texture(uShadow,vec3(q.xy+(vec2(i&1,i>>1)-.5)*t*1.5,q.z-.0006)); s*=.25; vec2 e=min(q.xy,1.-q.xy); return mix(1.,s,smoothstep(.01,.08,min(e.x,e.y))); } for(int i=-1;i<=1;i++)for(int j=-1;j<=1;j++) s+=texture(uShadow,vec3(q.xy+vec2(i,j)*t*1.2,q.z-.0006)); s/=9.;
         vec2 e=min(q.xy,1.-q.xy); return mix(1.,s,smoothstep(.01,.08,min(e.x,e.y))); }
       vec3 photo(vec2 p,float dist){ vec3 c=texture(uPhoto,(lp.xz/uTS)).rgb;
-        float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.95); c*=vec3(1.1,1.,.86)*.92; float k=smoothstep(140.,6.,dist); float nz=vn(p*.9)*.4+vn(p*3.7)*.35+vn(p*13.)*.35; c*=mix(1.,.5+1.*nz,k); c=mix(c,vec3(.36,.34,.2)*(.5+nz),k*.3); return c; }
+        float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.95); c*=vec3(1.1,1.,.86)*.92; if(uQ==0||dist>140.) return c; float k=smoothstep(140.,6.,dist); float nz=vn(p*.9)*.4+vn(p*3.7)*.35+vn(p*13.)*.35; c*=mix(1.,.5+1.*nz,k); c=mix(c,vec3(.36,.34,.2)*(.5+nz),k*.3); return c; }
       void main(){
         vec3 v=uCam-w; float dist=length(v); v/=dist;
         if(uMode==3){ o=vec4(uTint,uAlpha); return; } vec3 alb=cc; float leaf=0.; if(uMode==4){ vec4 t=texture(uTree,cc.xy); if(t.a<.45) discard; alb=t.rgb*(.75+cc.z*.5); leaf=1.; }
         vec3 n=normalize(nn); if(dot(n,v)<0.) n=-n;
         float rim=pow(1.-max(dot(n,v),0.),2.2);
         if(uMode==1){ o=vec4(uTint,uAlpha*(.35+1.6*rim)*smoothstep(.3,2.2,dist)); return; }
-        if(uPh==1||(uPh==2&&nn.y>.35)) alb=photo(w.xz+uOrg,dist); if(uPh==3){ vec2 p=w.xz+uOrg; float k=smoothstep(90.,5.,dist); alb*=.86+.3*vn(p*.35)*vn(p*.07+9.); alb*=mix(1.,.93+.14*h21(floor(p*42.)),smoothstep(25.,3.,dist)); alb*=.96+.08*vn(p*vec2(1.3,1.1)+3.); alb*=mix(1.,.9+.2*vn(p*5.),k); } vec3 base=mix(alb*alb,uTint*uTint,uTintK); if(uMode==4) n=normalize(vec3(n.x*.5,.75,n.z*.5));
+        if(uPh==1||(uPh==2&&nn.y>.35)) alb=photo(w.xz+uOrg,dist); if(uPh==3&&uQ>0){ vec2 p=w.xz+uOrg; float k=smoothstep(90.,5.,dist); alb*=.86+.3*vn(p*.35)*vn(p*.07+9.); alb*=mix(1.,.93+.14*h21(floor(p*42.)),smoothstep(25.,3.,dist)); alb*=.96+.08*vn(p*vec2(1.3,1.1)+3.); alb*=mix(1.,.9+.2*vn(p*5.),k); } vec3 base=mix(alb*alb,uTint*uTint,uTintK); if(uMode==4) n=normalize(vec3(n.x*.5,.75,n.z*.5));
         float lit=0.; float tall=length(nn)-10.; // walls carry their height above the ground in the length of their direction arrow
         if(uWin>0.&&tall>-1.){ vec2 t=normalize(vec2(-nn.z,nn.x)); float a=dot(lp.xz,t), far=smoothstep(260.,70.,dist); vec2 id=vec2(floor(a/3.3),floor(tall/2.9)), q=vec2((fract(a/3.3)-.5)*3.3,(fract(tall/2.9)-.5)*2.9); float r=h21(id+floor(normalize(nn.xz)*3.));
           base*=mix(1.,.9+.1*smoothstep(.0,.12,fract(tall*5.)),far*smoothstep(60.,15.,dist)); base*=.93+.1*vn(vec2(a*1.7,tall*1.1)); base*=.72+.28*smoothstep(0.,.7,tall);
@@ -92,7 +92,7 @@ class Gfx {
         if(uHead>0.){ vec3 hv=w-uHeadP; float hd=length(hv); hv/=hd; float a=dot(hv,uHeadD); float spot=smoothstep(.8,.97,a); L+=vec3(4.6,3.9,2.8)*uHead*spot*(.25+.75*max(dot(n,-hv),0.))*26./(6.+hd*.9+hd*hd*.02); }
         vec3 c=base*(L+uEmit)+vec3(1.,.72,.36)*lit*.8;
         if(uPh==4){ vec2 p=w.xz+uOrg; float q=.35/(1.+dist*.01); n=normalize(vec3((vn(p*.5)-vn(p*.5+7.3))*q*.35,1.,(vn(p*.63+31.)-vn(p*.63+4.))*q*.35)); rim=pow(1.-max(dot(n,v),0.),3.); c=vec3(.012,.026,.028)*(L+.2); } if(uGloss>0.){ vec3 r=reflect(-v,n); c+=sky(vec3(r.x,abs(r.y),r.z))*sky(vec3(r.x,abs(r.y),r.z))*uGloss*(.15+.85*rim)+uSunC*pow(max(dot(r,uSun),0.),90.)*uGloss*2.*sh; }
-        float f=1.-exp(-pow(max(dist-uFog.y,0.)*uFog.x,1.35)); vec3 sc=sky(normalize(vec3(-v.x,max(-v.y,.02),-v.z)));
+        float f=1.-exp(-pow(max(dist-uFog.y,0.)*uFog.x,1.35)); vec3 sc=f>.015?sky(normalize(vec3(-v.x,max(-v.y,.02),-v.z))):vec3(0.);
         c=c/(1.+max(max(c.r,max(c.g,c.b))-.55,0.)*.62); o=vec4(sqrt(mix(c,sc*sc,f)),uAlpha);
       }`);
     this.depth = this.prog(`#version 300 es
