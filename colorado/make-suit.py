@@ -31,7 +31,7 @@ for n,p,_ in J:
 ALIAS={'master':'spine1','hip_L':'spine1','hip_R':'spine1','leg_L':'foot_L','leg_R':'foot_R','knee_L':'lowerleg_L','knee_R':'lowerleg_R','bip01 r hand':'hand_R'}
 side={'L':np.sign(JP[i('upperarm_L')][0]),'R':np.sign(JP[i('upperarm_R')][0])};print(side)
 thumb=lambda n:abs(JP[i(n)][1]-0)>=0 and n in('Bone.012','Bone.013','Bone.014','Bone.027','Bone.028','Bone.029')
-TW=56;FC=22
+TW=56;FC=22;import os;WC=os.environ.get('WC','07_01');RC=os.environ.get('RC','09_01')
 def globs(rot,root=np.eye(4)):
     g={'spine1':root@about(JP[i('spine1')],rot.get('spine1',np.eye(4)))};todo=dict(CH)
     while todo:
@@ -41,6 +41,7 @@ def globs(rot,root=np.eye(4)):
 bi=m['bi'].astype(int);bw=m['bw']/m['bw'].sum(1,keepdims=True)
 def skin(M,sel=slice(None)): return np.einsum('vk,vkab,vb->va',bw[sel],M[bi[sel]],np.c_[P[sel],np.ones(len(P))[sel]])[:,:3]
 feet=np.where(np.isin([ALIAS.get(names[b],names[b]) for b in bi[np.arange(len(bi)),bw.argmax(1)]],['foot_L','foot_R','toe_L','toe_R']))[0]
+FL=feet[np.argmax(P[feet,0]*1+(P[feet,2]))];FR=feet[np.argmax(-P[feet,0]+P[feet,2])]
 FW=[0,0,1];UP=[0,1,0];SD=[1,0,0]
 def pose(hip,knee,foot,toe,arm,elbow,lean=0,twist=0,ptw=0,out=78,head=0,sway=0,breath=0,ground=True,lift=0,feetout=0,tight=0):
     """angles in degrees; pairs are (L,R). hip + = leg forward, knee + = bent, foot = pitch from level (+ toe up), arm + = forward"""
@@ -67,7 +68,40 @@ def run(t):
 def idle(t):
     s=np.sin(2*np.pi*t);return pose((3,0),(5,4),(0,0),(0,0),(2+1.5*s,3-1.5*s),(13+2*s,14+1.5*s),lean=0,breath=-2.5*s,sway=.8*np.sin(2*np.pi*t+1),out=71,feetout=8,tight=-2)
 def sit(t): s=np.sin(2*np.pi*t);return pose((84,84),(84,84),(0,0),(0,0),(34,34),(52,52),lean=4,breath=-2*s,out=70,ground=False,feetout=10,tight=-4)
-AN=dict(idle=([idle(k/48) for k in range(48)],5.2),walk=([walk(k/30) for k in range(30)],1.1),run=([run(k/24) for k in range(24)],.7),sit=([sit(k/16) for k in range(16)],5.2))
+import mocap
+def al(a,b):
+    """smallest turn that points a along b"""
+    a=a/np.linalg.norm(a);b=b/np.linalg.norm(b);v=np.cross(a,b);c=a@b;K=np.array([[0,-v[2],v[1]],[v[2],0,-v[0]],[-v[1],v[0],0]]);return np.eye(3)+K+K@K/(1+c)
+def recorded(code,lo,hi,n,out=7,lean=0,arm=1):
+    C=mocap.cycle(code,lo,hi,n);nm=C['N'];c=nm.index;P0=C['P0'];seg={'spine1':'Hips','spine2':'LowerBack','spine3':'Spine','spine4':'Spine1','neck':'Neck','head':'Head'};fix={}
+    for s,t in(('L','Left'),('R','Right')):
+        seg.update({f'upperleg_{s}':t+'UpLeg',f'lowerleg_{s}':t+'Leg',f'foot_{s}':t+'Foot',f'toe_{s}':t+'ToeBase',f'shoulder_{s}':t+'Shoulder',f'upperarm_{s}':t+'Arm',f'forearm_{s}':t+'ForeArm',f'hand_{s}':t+'Hand'})
+        for x,y,u,v in((f'upperleg_{s}',f'lowerleg_{s}',t+'UpLeg',t+'Leg'),(f'lowerleg_{s}',f'foot_{s}',t+'Leg',t+'Foot'),(f'upperarm_{s}',f'forearm_{s}',t+'Arm',t+'ForeArm'),(f'forearm_{s}',f'hand_{s}',t+'ForeArm',t+'Hand')): fix[x]=al(JP[i(y)]-JP[i(x)],P0[c(v)]-P0[c(u)])
+        fix[f'hand_{s}']=fix[f'forearm_{s}']
+    k=(JP[i('upperleg_L')][1]-.1)/C['leg'];O=[]
+    for f in range(n):
+        W={x:C['G'][f][c(y)]@C['G0'][c(y)].T@fix.get(x,np.eye(3)) for x,y in seg.items()};lv=[]
+        for s in 'LR':
+            sd=side[s];ab=ax(FW,sd*out)[:3,:3]
+            for x in(f'upperarm_{s}',f'forearm_{s}',f'hand_{s}'): W[x]=ab@W[x]
+            # hands ride on the forearm, with a relaxed wrist
+            W[f'hand_{s}']=W[f'forearm_{s}']@ax(SD,HT)[:3,:3]
+        g={'spine1':np.eye(4)};h=C['hip'][f]*k;g['spine1'][:3,:3]=W['spine1'];p=JP[i('spine1')]+h;g['spine1'][:3,3]=p-W['spine1']@JP[i('spine1')];todo=dict(CH)
+        while todo:
+            for x,q in list(todo.items()):
+                if q in g:
+                    M=np.eye(4);r=W.get(x);M[:3,:3]=r if r is not None else g[q][:3,:3]@ax(FW,-side[fing[x]]*(FC if not thumb(x) else 0))[:3,:3]
+                    j=JP[i(x)];at=(g[q]@np.r_[j,1])[:3];M[:3,3]=at-M[:3,:3]@j;g[x]=M;del todo[x]
+        O.append(np.array([g.get(ALIAS.get(n2,n2),g['spine1']) for n2 in names]))
+    low=np.array([skin(M,feet)[:,1].min() for M in O]);air=low-low.min() if hi<1 else low*0
+    if hi<1: air=np.maximum(0,air-np.quantile(air,.35))
+    for M,l,e in zip(O,low,air): M[:,1,3]+=-l+e
+    q=int(np.argmax([(skin(M,[FL])-skin(M,[FR]))[0,2] for M in O]));O=O[q:]+O[:q]
+    print(code,'lift',air.max().round(3),'stride',round(C['stride']*k,2));return O,C['dur'],C['stride']*k
+HT=0
+WK=recorded(WC,.85,1.35,36);FC=62;RN=recorded(RC,.55,.95,26);FC=22
+AN=dict(idle=([idle(k/48) for k in range(48)],5.2),walk=WK[:2],run=RN[:2],sit=([sit(k/16) for k in range(16)],5.2))
+MOVE=dict(walk=WK[2],run=RN[2])
 # one picture sheet: suit on the left half, helmet on the right half
 uv=m['uv'].astype(float).copy();ixs=[];seen=np.zeros(len(uv),bool)
 for n,mt,t in m['M']:
@@ -88,7 +122,7 @@ if __name__=='__main__':
     parts=[('pos','i2',np.round(P*12000).astype('<i2')),('nor','i1',np.round(N*127).astype('i1')),('uv','u2',np.round(uv*65535).astype('<u2')),('bi','u1',b3),('bw','u1',w.astype('u1')),('ix','u2',ix.astype('<u2'))]
     for k,(F,d) in AN.items():
         F=np.array(F);parts+=[(k,'i2',np.round(F[:,used][:,:,:3,:].transpose(0,1,3,2).reshape(-1)*8000).clip(-32767,32767).astype('<i2')),(k+'H','f4',np.array([(M[hi]@np.r_[JP[hi],1])[:3] for M in F],'<f4'))]
-    h=dict(n=len(P),body=int(ix.size),glow=0,bones=len(used),heads=hd,ps=1/12000,ms=1/8000,anim={k:dict(n=len(F),dur=d) for k,(F,d) in AN.items()},at={});buf=b''
+    h=dict(n=len(P),body=int(ix.size),glow=0,bones=len(used),heads=hd,ps=1/12000,ms=1/8000,anim={k:dict(n=len(F),dur=d,move=MOVE.get(k,0)) for k,(F,d) in AN.items()},at={});buf=b''
     for n,t,a in parts:
         while len(buf)%4: buf+=b'\0'
         h['at'][n]=[len(buf),int(a.size),t];buf+=a.tobytes()
@@ -98,6 +132,6 @@ if __name__=='__main__':
     import base64 as b6,os;from w import *
     u=lambda p:'data:image/jpeg;base64,'+b6.b64encode(open(p,'rb').read()).decode();gl.convert('RGB').save('/tmp/gl.jpg')
     L=[]
-    for k,f in (('idle',0),('walk',0),('walk',4),('walk',8),('walk',15),('walk',22),('run',0),('run',4),('run',8),('run',12),('run',16),('sit',0)):
-        M=AN[k][0][f];Q=skin(M);NN=np.einsum('vk,vkab,vb->va',bw,M[bi][:,:,:3,:3],N);json.dump(dict(pos=Q.round(4).ravel().tolist(),nor=NN.round(3).ravel().tolist(),uv=uv.ravel().tolist(),parts=[dict(ix=ix[:,[0,2,1]].ravel().tolist(),map=u('suit-col.jpg'),norm=u('suit-nor.jpg'),glow=u('/tmp/gl.jpg'))]),open(f'c2/z{k}{f}.json','w'));L.append((f'c2/z{k}{f}.json',dict(a=.35 if k=='idle' else 1.2,g=0x35f2ff)))
+    for k,f in [('walk',x) for x in range(0,36,6)]+[('walk',0),('run',0),('run',4),('run',8),('run',13),('run',19)]:
+        M=AN[k][0][f];Q=skin(M);NN=np.einsum('vk,vkab,vb->va',bw,M[bi][:,:,:3,:3],N);json.dump(dict(pos=Q.round(4).ravel().tolist(),nor=NN.round(3).ravel().tolist(),uv=uv.ravel().tolist(),parts=[dict(ix=ix[:,[0,2,1]].ravel().tolist(),map=u('suit-col.jpg'),norm=u('suit-nor.jpg'),glow=u('/tmp/gl.jpg'))]),open(f'c2/z{k}{f}.json','w'));L.append((f'c2/z{k}{f}.json',dict(a=1.35 if len(L)!=6 else .1,g=0x35f2ff)))
     sheet(shots(L),'/tmp/su.png')

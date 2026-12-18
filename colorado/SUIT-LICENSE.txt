@@ -6,5 +6,8 @@ Original files: https://gitlab.com/xonotic/xonotic-data.pk3dir (mirror: https://
 License: GNU General Public License, version 3 or (at your option) any later version. https://www.gnu.org/licenses/gpl-3.0.html
 
 Changes made December 18, 2026 for Area 350: the textures were made smaller and joined into one picture, the weapon poses were
-removed, and new stand, walk, run and sit moves were written. The script that does this is make-suit.py (it needs suit_read.py).
-These files, suit.js, make-suit.py and suit_read.py are offered under the same license, with no warranty of any kind.
+removed, and new moves were added. The scripts that do this are make-suit.py, suit_read.py and mocap.py.
+These files, suit.js, make-suit.py, suit_read.py and mocap.py are offered under the same license, with no warranty of any kind.
+
+The walk and run come from the CMU motion capture database (clips 07_01 and 09_01, BVH version by Bruce Hahne), free to use in any project.
+The data used in this project was obtained from mocap.cs.cmu.edu. The database was created with funding from NSF EIA-0196217.
