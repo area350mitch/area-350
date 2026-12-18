@@ -14,11 +14,12 @@ const hx = hex, step = (a, b, x) => { const t = Math.max(0, Math.min(1, (x-a)/(b
 const dice = seed => () => { seed = seed+0x6D2B79F5|0; let t = Math.imul(seed^seed>>>15, 1|seed); t = t+Math.imul(t^t>>>7, 61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
 
 /* ---- a polite download line: a few at a time, most needed first, one retry ---- */
-const net = { wait: [], busy: 0, max: 10, fails: 0, got: 0 };
+const isSlow = u => u.includes('NAIPPlus'); // the sharp photo server can take 20 seconds, so it gets its own small lane
+const net = { wait: [], busy: 0, max: 10, slow: 0, maxSlow: 3, fails: 0, got: 0 };
 function get(url, as, rank = 5) { return new Promise((ok, no) => { net.wait.push({ url, as, rank, ok, no, tries: 0 }); pump(); }); }
-function pump() { while (net.busy < net.max && net.wait.length) { let k = 0; net.wait.forEach((w, i) => { if (w.rank < net.wait[k].rank) k = i; }); const w = net.wait.splice(k, 1)[0]; net.busy++;
-  const stop = new AbortController(), clock = setTimeout(() => stop.abort(), 25000);
-  fetch(w.url, { signal: stop.signal }).then(r => { if (!r.ok) throw new Error(r.status); return r[w.as](); }).then(d => { net.got++; w.ok(d); }, e => { if (++w.tries < 3) setTimeout(() => { net.wait.push(w); pump(); }, 500*w.tries*w.tries); else { net.fails++; w.no(e); } }).finally(() => { clearTimeout(clock); net.busy--; pump(); }); } }
+function pump() { while (net.wait.length) { let k = -1; net.wait.forEach((w, i) => { if ((isSlow(w.url) ? net.slow < net.maxSlow : net.busy < net.max) && (k < 0 || w.rank < net.wait[k].rank)) k = i; }); if (k < 0) return; const w = net.wait.splice(k, 1)[0], lane = isSlow(w.url) ? 'slow' : 'busy'; net[lane]++;
+  const stop = new AbortController(), clock = setTimeout(() => stop.abort(), lane === 'slow' ? 45000 : 25000);
+  fetch(w.url, { signal: stop.signal }).then(r => { if (!r.ok) throw new Error(r.status); return r[w.as](); }).then(d => { net.got++; w.ok(d); }, e => { if (++w.tries < 3) setTimeout(() => { net.wait.push(w); pump(); }, 500*w.tries*w.tries); else { net.fails++; w.no(e); } }).finally(() => { clearTimeout(clock); net[lane]--; pump(); }); } }
 
 /* ---- reader for map tiles (Mapbox vector tile format) ---- */
 function readTile(buf, want) {
