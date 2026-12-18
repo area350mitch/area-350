@@ -66,7 +66,7 @@ class Gfx {
       uniform mat4 uVP,uM,uSVP; out vec3 w,nn,cc,lp; out vec4 sp;
       void main(){ vec4 q=uM*vec4(p,1.); w=q.xyz; lp=p; nn=mat3(uM)*n; cc=c; sp=uSVP*(q+vec4(normalize(mat3(uM)*n+vec3(0,1e-4,0))*.04,0.)); gl_Position=uVP*q; }`,
       `#version 300 es
-      precision highp float; precision highp sampler2DShadow; uniform sampler2D uPhoto,uTree; uniform float uTS; uniform vec2 uOrg; uniform int uPh,uQ;
+      precision highp float; precision highp sampler2DShadow; uniform sampler2D uPhoto,uTree; uniform float uTS; uniform vec2 uOrg; uniform int uPh,uQ; uniform vec3 uLite;
       in vec3 w,nn,cc,lp; in vec4 sp; out vec4 o;
       uniform vec3 uCam,uSunC,uAmb,uGnd,uHeadP,uHeadD,uTint; uniform vec2 uFog; uniform float uWin,uAlpha,uEmit,uHead,uGloss,uTintK; uniform int uMode; uniform sampler2DShadow uShadow;
       ${SKY_GLSL}
@@ -77,7 +77,7 @@ class Gfx {
         float g=dot(c,vec3(.3,.6,.1)); c=mix(vec3(g),c,.95); c*=vec3(1.1,1.,.86)*.92; if(uQ==0||dist>140.) return c; float k=smoothstep(140.,6.,dist); float nz=vn(p*.9)*.4+vn(p*3.7)*.35+vn(p*13.)*.35; c*=mix(1.,.5+1.*nz,k); c=mix(c,vec3(.36,.34,.2)*(.5+nz),k*.3); return c; }
       void main(){
         vec3 v=uCam-w; float dist=length(v); v/=dist;
-        if(uMode==3){ o=vec4(uTint,uAlpha); return; } vec3 alb=cc; float leaf=0.; if(uMode==4){ vec4 t=texture(uTree,cc.xy); if(t.a<.45) discard; alb=t.rgb*(.75+cc.z*.5); leaf=1.; }
+        if(uMode==3){ o=vec4(uTint,uAlpha); return; } vec3 alb=cc; float leaf=0.; if(uMode==4){ vec4 t=texture(uTree,cc.xy); if(t.a<.45) discard; alb=t.rgb*(.75+cc.z*.5); leaf=1.; } float lite=0.; if(uMode>4){ alb=texture(uTree,vec2(cc.x,cc.y*.5)).rgb*1.25+.02; lite=texture(uTree,vec2(cc.x,.5+cc.y*.5)).g; }
         vec3 n=normalize(nn); if(dot(n,v)<0.) n=-n;
         float rim=pow(1.-max(dot(n,v),0.),2.2);
         if(uMode==1){ o=vec4(uTint,uAlpha*(.35+1.6*rim)*smoothstep(.3,2.2,dist)); return; }
@@ -86,11 +86,11 @@ class Gfx {
         if(uWin>0.&&tall>-1.){ vec2 t=normalize(vec2(-nn.z,nn.x)); float a=dot(lp.xz,t), far=smoothstep(260.,70.,dist); vec2 id=vec2(floor(a/3.3),floor(tall/2.9)), q=vec2((fract(a/3.3)-.5)*3.3,(fract(tall/2.9)-.5)*2.9); float r=h21(id+floor(normalize(nn.xz)*3.));
           base*=mix(1.,.9+.1*smoothstep(.0,.12,fract(tall*5.)),far*smoothstep(60.,15.,dist)); base*=.93+.1*vn(vec2(a*1.7,tall*1.1)); base*=.72+.28*smoothstep(0.,.7,tall);
           if(r>.3&&tall>.5){ vec2 hw=vec2(r>.75?.95:.6,.68), k=abs(q-vec2(0.,.12))-hw; float m=max(k.x,k.y); float w=fwidth(m)+.005; float fr=smoothstep(.11+w,.11-w,m), gl=smoothstep(w,-w,m)*(1.-smoothstep(.035+w,.035-w,abs(abs(q.x)-(r>.75?0.:9.)))); base=mix(base,vec3(.72,.7,.66),fr*.85); vec3 rf=sky(normalize(vec3(reflect(-v,n).x,.25,reflect(-v,n).z))); base=mix(base,vec3(.015,.02,.028)+rf*rf*.16,gl); lit=gl*step(.45,fract(r*37.))*uHead; } }
-        if(uMode==2){ float l=.35+.65*max(dot(n,normalize(vec3(.35,.8,.45))),0.); o=vec4(sqrt(base*(l+uEmit)+uTint*uTint*rim*.55),uAlpha); return; }
+        if(uMode==2||uMode==6){ float l=.35+.65*max(dot(n,normalize(vec3(.35,.8,.45))),0.); o=vec4(sqrt(base*(l+uEmit)+uTint*uTint*rim*.55+uLite*lite),uAlpha); return; }
         float sh=shade(); float nl=max(dot(n,uSun),0.);
         vec3 L=uSunC*nl*sh+mix(uGnd,uAmb,n.y*.5+.5);
         if(uHead>0.){ vec3 hv=w-uHeadP; float hd=length(hv); hv/=hd; float a=dot(hv,uHeadD); float spot=smoothstep(.8,.97,a); L+=vec3(4.6,3.9,2.8)*uHead*spot*(.25+.75*max(dot(n,-hv),0.))*26./(6.+hd*.9+hd*hd*.02); }
-        vec3 c=base*(L+uEmit)+vec3(1.,.72,.36)*lit*.8;
+        vec3 c=base*(L+uEmit)+vec3(1.,.72,.36)*lit*.8+uLite*lite;
         if(uPh==4){ vec2 p=w.xz+uOrg; float q=.35/(1.+dist*.01); n=normalize(vec3((vn(p*.5)-vn(p*.5+7.3))*q*.35,1.,(vn(p*.63+31.)-vn(p*.63+4.))*q*.35)); rim=pow(1.-max(dot(n,v),0.),3.); c=vec3(.012,.026,.028)*(L+.2); } if(uGloss>0.){ vec3 r=reflect(-v,n); c+=sky(vec3(r.x,abs(r.y),r.z))*sky(vec3(r.x,abs(r.y),r.z))*uGloss*(.15+.85*rim)+uSunC*pow(max(dot(r,uSun),0.),90.)*uGloss*2.*sh; }
         float f=1.-exp(-pow(max(dist-uFog.y,0.)*uFog.x,1.35)); vec3 sc=f>.015?sky(normalize(vec3(-v.x,max(-v.y,.02),-v.z))):vec3(0.);
         c=c/(1.+max(max(c.r,max(c.g,c.b))-.55,0.)*.62); o=vec4(sqrt(mix(c,sc*sc,f)),uAlpha);
