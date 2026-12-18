@@ -55,10 +55,11 @@ function makeWorld(g, startLon, startLat) {
   /* ---- roads, water and names: one map tile at a time (about 1.2 miles wide) ---- */
   const maps = new Map(), GC = 24; let mapUrl = null; const mapReady = get(SOURCES.map, 'json', 0).then(j => mapUrl = j.tiles[0], () => null);
   function mapTile(ix, iy, rank) { const k = ix+':'+iy; let t = maps.get(k); if (!t) { maps.set(k, t = { ix, iy, at: clock, lines: [], grid: new Map(), water: [], names: [], places: [], osm: [], cells: new Map(), solid: new Map() }); t.hills = [-1,0,1].flatMap(a => [-1,0,1].map(b => hillTile(14, ix+a, iy+b, rank)));
-      mapReady.then(() => { if (!mapUrl) throw 0; return get(mapUrl.replace('{z}', 14).replace('{x}', ix).replace('{y}', iy), 'arrayBuffer', rank); }).then(b => { t.raw = readTile(b, ['transportation', 'transportation_name', 'water', 'building', 'place']); }, () => { t.raw = {}; t.bad = true; }); } t.at = clock; for (const h of t.hills) h.at = clock; return t; }
+      mapReady.then(() => { if (!mapUrl) throw 0; return get(mapUrl.replace('{z}', 14).replace('{x}', ix).replace('{y}', iy), 'arrayBuffer', rank); }).then(b => { t.raw = readTile(b, ['transportation', 'transportation_name', 'water', 'building', 'place', 'mountain_peak']); }, () => { t.raw = {}; t.bad = true; }); } t.at = clock; for (const h of t.hills) h.at = clock; return t; }
   function finishMap(t) { // needs its hills first, so roads can sit on them
     if (t.ready) return true; if (!t.raw || t.hills.some(h => !h.h && !h.bad)) return false; const [x0, z0] = org(14, t.ix, t.iy), S = size(14), R = t.raw, at = p => [x0+p[0]*S, z0+p[1]*S];
     for (const f of R.transportation_name || []) if (f.type === 2) for (const l of f.g) t.names.push({ n: f.p.name || f.p.ref, ref: f.p.ref, pts: l.map(at) });
+    t.peaks = (R.mountain_peak || []).filter(f => f.p.name && f.type === 1).map(f => ({ n: f.p.name, ele: +f.p.ele || 0, p: at(f.g[0][0]) }));
     for (const f of R.place || []) t.places.push({ n: f.p.name, k: f.p.class, rank: f.p.rank || 9, p: at(f.g[0][0]) });
     for (const f of R.transportation || []) { const cls = f.p.class === 'minor_road' ? 'minor' : f.p.class, K = ROADS[cls]; if (f.type !== 2 || !K || f.p.subclass === 'construction') continue;
       for (const l of f.g) { const raw = l.map(at), pts = [raw[0]]; for (let i = 1; i < raw.length; i++) { const a = raw[i-1], b = raw[i], d = Math.hypot(b[0]-a[0], b[1]-a[1]), n = Math.max(1, Math.ceil(d/9)); if (d > .05) for (let k = 1; k <= n; k++) pts.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]); } if (pts.length < 2) continue;
