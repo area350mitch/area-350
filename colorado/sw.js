@@ -1,6 +1,6 @@
 /* Keeps the game and the map pieces you already visited on this phone, so they open with no signal. */
-const APP = 'app-15', MAP = 'map-1', LIMIT = 3500;
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'index.html', 'engine.js', 'world.js', 'game.js', 'life.js', 'more.js', 'places.json', 'room.js', 'sky.js', 'suit.js', 'suit.bin', 'suit.jpg', 'look.js', 'feel.js', 'maps.js', 'truck.js', 'truck2.bin', 'decals.jpg', 'wheel1.png', 'wheel8.png', 'story.js', 'towns.js', 'realms.js', 'voice.js', 'radio.js', 'camp.js', 'guide.js', 'truck.bin', 'inside.bin']))); });
+const APP = 'app-16', MAP = 'map-1', LIMIT = 3500;
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(caches.open(APP).then(c => c.addAll(['./', 'index.html', 'engine.js', 'world.js', 'game.js', 'life.js', 'more.js', 'places.json', 'room.js', 'sky.js', 'suit.js', 'suit.bin', 'suit.jpg', 'look.js', 'feel.js', 'maps.js', 'truck.js', 'truck2.bin', 'decals.jpg', 'wheel1.png', 'wheel8.png', 'story.js', 'towns.js', 'realms.js', 'voice.js', 'radio.js', 'camp.js', 'guide.js', 'wild.js', 'truck.bin', 'inside.bin']))); });
 self.addEventListener('activate', e => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then(l => Promise.all(l.filter(k => k !== APP && k !== MAP).map(k => caches.delete(k))))])));
 const LIVE = /open-meteo|osrm|photon|nominatim/; let n = 0;
 async function trim() { const c = await caches.open(MAP), k = await c.keys(); for (const q of k.slice(0, Math.max(0, k.length-LIMIT))) await c.delete(q); }
