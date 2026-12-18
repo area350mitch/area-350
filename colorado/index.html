@@ -37,5 +37,10 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 <div id="mapbox"><canvas id="mapcv" aria-label="Map of Colorado"></canvas><div id="hits" hidden></div><div id="zoom"><button class="b" id="zin" aria-label="Zoom in">+</button><button class="b" id="zout" aria-label="Zoom out">−</button></div></div>
 <footer><p id="pick">Tap the map to choose a spot.</p><div id="pickb"></div><small>Map, photos and hills: <a href="https://www.usgs.gov/the-national-map-data-delivery" target="_blank" rel="noopener">USGS The National Map</a> and <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>. Roads: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles. Buildings: Microsoft, Jefferson County and DRCOG. Searches go to OpenStreetMap services.</small></footer></div>
 <div id="load"><h1>Area 350<br>Colorado</h1><p id="lmsg">Getting the real map…</p><div id="bar"><i></i></div><button id="retry" class="b go" hidden style="margin-top:14px;justify-self:start">Try again</button></div>
+<script>
+/* If anything stops the game from starting, say so in plain words instead of sitting on the loading screen. */
+function trouble(e) { if (window.S_READY) return; const m = document.getElementById('lmsg'), gl = document.createElement('canvas').getContext('webgl2'); m.textContent = gl ? 'The game could not start: '+(e && (e.message || e.reason?.message) || 'a file did not load')+'.' : 'This browser cannot show 3D graphics. Try Chrome on your phone or computer.'; }
+addEventListener('error', trouble, true); addEventListener('unhandledrejection', trouble);
+</script>
 <script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script>
 </body></html>
