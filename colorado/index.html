@@ -30,27 +30,28 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 #jtabs{display:flex;gap:6px;overflow-x:auto;margin:6px 0 10px}#jtabs .b{flex:none;min-height:44px}.jc{border:1px dashed #bf5fff88;border-radius:12px;padding:10px 12px;margin:8px 0;display:flex;flex-wrap:wrap;gap:4px 12px;background:#28004659}.jc b{font-weight:400;font-size:17px;color:#fff;flex-basis:100%}.jc span{color:#b99ad8;flex-basis:100%}.jc.off b{color:#9a86b3}.jc.gold{border:2px solid #ffd23f}.jc.gold b,.jc.gold span{color:#ffd23f}
 .mem{background:radial-gradient(circle at 50% 0,#0f4a2c,#05010c 70%)!important;border-color:#39ff9a!important;text-align:center}.mem h2{color:#7dffb0}.mem p{font-size:18px}#shotI{width:100%;max-height:60dvh;object-fit:contain;border-radius:10px;margin-bottom:10px}#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:7}#flash.go{animation:fl .35s}@keyframes fl{0%{opacity:.9}100%{opacity:0}}@media(prefers-reduced-motion:reduce){#flash.go{animation:none}}
 .real #pad,.real #acts,.real #auto,.real #horn{display:none!important}
-#toast{top:calc(172px + env(safe-area-inset-top))!important}@media(max-height:480px){#toast{top:88px!important}}
+#ui:not(.car) #door{bottom:calc(150px + env(safe-area-inset-bottom))!important}#qchip{min-height:44px;font-size:14px;border-color:#39ff9a;color:#b8ffd2;text-align:left;justify-content:flex-start}#fade{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity 1.2s;z-index:5}#fade.on{opacity:1}#sheetN p{margin:8px 0}#side .b{min-height:46px;padding:4px 8px!important;font-size:13px!important;max-width:84px}
+#toast{top:calc(222px + env(safe-area-inset-top))!important}@media(max-height:480px){#toast{top:96px!important}}
 </style></head>
 <body>
 <canvas id="gl" aria-label="Colorado, from behind your truck"></canvas>
 <canvas id="wxcv" hidden aria-hidden="true"></canvas>
 <div id="ui" class="car" hidden>
-<div id="top"><button id="next" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M12 2l7 19-7-5-7 5z"/></svg><span><span id="nextn">Where to?</span><small id="nextd">Tap for the map</small></span></button><p id="where"></p><p id="sub"><span id="mode">PLAYING</span> <span id="alt"></span></p></div>
+<div id="top"><button id="next" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M12 2l7 19-7-5-7 5z"/></svg><span><span id="nextn">Where to?</span><small id="nextd">Tap for the map</small></span></button><p id="where"></p><p id="sub"><span id="mode">PLAYING</span> <span id="alt"></span></p><button id="qchip" class="b" hidden></button></div>
 <button id="mini" aria-label="Open the map"><canvas width="236" height="236"></canvas></button>
-<div id="side"><button class="b" id="menub">Menu</button><button class="b" id="auto" aria-pressed="false">Auto</button><button class="b" id="photq">Photo</button><button class="b" id="horn">Horn</button></div>
+<div id="side"><button class="b" id="menub">Menu</button><button class="b" id="viewb">View</button><button class="b" id="auto" aria-pressed="false">Auto</button><button class="b" id="photq">Photo</button><button class="b" id="campq">Camp</button><button class="b" id="backb">Go in back</button><button class="b" id="lampb" hidden>Lights</button><button class="b" id="horn">Horn</button></div>
 <div id="speed"><b id="mph">0</b>mph</div>
 <div id="pad"><i></i></div>
 <div id="acts"><button id="brake">Brake</button><button id="gas">Gas</button><button id="jump" hidden>Jump</button><button id="run" hidden>Run</button></div>
 <button id="door" class="b go">Get out</button><p id="toast" role="status" hidden></p></div>
 <div id="menu" class="sheet" hidden><div class="in"><div class="row"><h2>Menu</h2><button class="b" id="menux">Close</button></div><div class="grid">
-<button class="b" id="jour">Journal and quests</button><button class="b" id="campb">Make camp</button><button class="b" id="realb">Real trip</button><button class="b" id="phot">Take a photo</button>
+<button class="b" id="jour">Quests and journal</button><button class="b" id="howb">How to play</button><button class="b" id="lookb">My guy</button><button class="b" id="campb">Make camp</button><button class="b" id="realb">Real trip</button><button class="b" id="phot">Take a photo</button>
 <button class="b" id="cam">Camera</button><button class="b" id="time">Time</button><button class="b" id="wx">Weather</button><button class="b" id="wxr">Use the real weather</button>
 <button class="b" id="wild">Wild Mode</button><button class="b" id="sound">Sound on</button><button class="b" id="reset">Back on the road</button><a class="b" href="https://claude.ai/artifact/NxCA6kXkUhu8H2Lhaawe1e" target="_blank" rel="noopener">Truck manual</a></div></div></div>
 <div id="journal" class="sheet full" hidden><div class="in"><div class="row"><h2>Journal</h2><button class="b" id="jx">Close</button></div><div id="jtabs"></div><div id="jbody"></div></div></div><input type="file" id="jfile" accept=".json,application/json" hidden>
 <div id="sheet" class="sheet" hidden role="dialog"><div class="in"><h2 id="sheetT"></h2><p id="sheetN"></p><div id="sheetB" class="grid"></div></div></div>
 <div id="memory" class="sheet" hidden role="dialog"><div class="in mem"><small>MEMORY TRANSFER</small><h2 id="memT"></h2><p id="memB"></p><button class="b go" id="memX">Keep it</button></div></div>
-<div id="shot" class="sheet" hidden><div class="in"><h2 id="shotT"></h2><img id="shotI" alt="Your photo"><div class="grid"><a class="b go" id="shotA" download="colorado.jpg">Save picture</a><button class="b" id="shotX">Close</button></div></div></div><div id="flash"></div>
+<div id="shot" class="sheet" hidden><div class="in"><h2 id="shotT"></h2><img id="shotI" alt="Your photo"><div class="grid"><a class="b go" id="shotA" download="colorado.jpg">Save picture</a><button class="b" id="shotX">Close</button></div></div></div><div id="flash"></div><div id="fade"></div>
 <div id="map" hidden><header><input id="q" type="search" enterkeyhint="search" placeholder="Search a place, street or address" aria-label="Search Colorado" autocomplete="off"><button class="b" id="mapx">Close</button></header>
 <div id="mapbox"><canvas id="mapcv" aria-label="Map of Colorado"></canvas><div id="hits" hidden></div><div id="zoom"><button class="b" id="zin" aria-label="Zoom in">+</button><button class="b" id="zout" aria-label="Zoom out">−</button></div></div>
 <footer><p id="pick">Tap the map to choose a spot.</p><div id="pickb"></div><small>Map, photos and hills: <a href="https://www.usgs.gov/the-national-map-data-delivery" target="_blank" rel="noopener">USGS The National Map</a> and <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>. Roads: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles. Buildings: Microsoft, Jefferson County and DRCOG. Searches go to OpenStreetMap services.</small></footer></div>
@@ -60,5 +61,5 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manip
 function trouble(e) { if (window.S_READY) return; const m = document.getElementById('lmsg'), gl = document.createElement('canvas').getContext('webgl2'); m.textContent = gl ? 'The game could not start: '+(e && (e.message || e.reason?.message) || 'a file did not load')+'.' : 'This browser cannot show 3D graphics. Try Chrome on your phone or computer.'; }
 addEventListener('error', trouble, true); addEventListener('unhandledrejection', trouble);
 </script>
-<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script><script src="life.js"></script><script src="more.js"></script>
+<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script><script src="life.js"></script><script src="more.js"></script><script src="room.js"></script>
 </body></html>
