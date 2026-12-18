@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Area 350: Colorado</title><meta name="robots" content="noindex"><meta name="theme-color" content="#17130f">
+<style>
+:root{--ink:#fff6e8;--dark:#17130fe0;--line:#ffffff3a;--go:#ffb52e;--goink:#2a1a02}
+*{box-sizing:border-box}[hidden]{display:none!important}html,body{margin:0;height:100%;overflow:hidden;background:#17130f;color:var(--ink);font:16px/1.4 system-ui,Roboto,sans-serif;overscroll-behavior:none;-webkit-user-select:none;user-select:none}
+button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}:focus-visible{outline:3px solid var(--go);outline-offset:2px}
+#gl{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.b{min-height:48px;padding:8px 14px;border-radius:12px;background:var(--dark);border:1px solid var(--line);font-weight:650}.go{background:var(--go);color:var(--goink);border-color:#0000}
+#top{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(10px + env(safe-area-inset-top));max-width:calc(100% - 150px);display:grid;gap:6px;justify-items:start;pointer-events:none}#top>*{pointer-events:auto}
+#where{margin:0;font-weight:700;font-size:17px;text-shadow:0 1px 4px #000,0 0 12px #000}#next{display:flex;gap:10px;align-items:center;text-align:left}#next svg{width:26px;fill:var(--go);flex:none}#next small{display:block;font-weight:500}
+#mini{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(10px + env(safe-area-inset-top));width:118px;height:118px;border-radius:50%;border:3px solid var(--ink);padding:0;overflow:hidden;background:#2b2a24}#mini canvas{width:100%;height:100%;display:block}
+#side{position:fixed;right:calc(10px + env(safe-area-inset-right));top:calc(140px + env(safe-area-inset-top));display:grid;gap:8px}#side .b{padding:6px 10px;font-size:14px;min-width:64px}#side [aria-pressed=true]{background:var(--go);color:var(--goink)}
+#speed{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);text-align:center;text-shadow:0 1px 5px #000;line-height:1;pointer-events:none}#speed b{font-size:38px;display:block}
+#pad{position:fixed;left:calc(14px + env(safe-area-inset-left));bottom:calc(18px + env(safe-area-inset-bottom));width:150px;height:150px;border-radius:50%;background:#17130f8c;border:2px solid #ffffff66;touch-action:none}#pad i{position:absolute;left:50%;top:50%;width:66px;height:66px;margin:-33px;border-radius:50%;background:var(--ink);opacity:.9}.car #pad{height:100px;border-radius:50px;width:168px}
+#acts{position:fixed;right:calc(14px + env(safe-area-inset-right));bottom:calc(18px + env(safe-area-inset-bottom));display:flex;gap:10px;align-items:flex-end}#acts button{width:72px;border-radius:16px;border:2px solid #ffffff66;font-weight:700;touch-action:none}#gas,#run{height:122px;background:#1c6b3ce0}#brake,#jump{height:86px;background:#a3221be0}#jump{background:#31508ce0}#acts .on{filter:brightness(1.5)}
+#door{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap}
+#ui:not(.car) #door{bottom:calc(20px + env(safe-area-inset-bottom))}#toast{position:fixed;left:calc(10px + env(safe-area-inset-left));top:calc(140px + env(safe-area-inset-top));width:min(340px,calc(100% - 116px));background:var(--dark);border-radius:12px;padding:10px 14px;margin:0;text-align:center}
+#load{position:fixed;inset:0;background:linear-gradient(#2d4668,#c98d5e 62%,#3a2a1e 62.2%,#17130f);display:grid;align-content:end;padding:24px;padding-bottom:calc(40px + env(safe-area-inset-bottom));z-index:5}#load h1{margin:0;font-size:40px;line-height:1.05}#load p{margin:8px 0 14px;max-width:44ch}#bar{height:8px;border-radius:4px;background:#ffffff30;max-width:460px}#bar i{display:block;height:100%;width:3%;background:var(--go);border-radius:4px;transition:width .3s}
+#map{position:fixed;inset:0;background:#e9e4d6;color:#23180d;z-index:4;display:grid;grid-template-rows:auto 1fr auto}#map header{display:flex;gap:8px;padding:10px;padding-top:calc(10px + env(safe-area-inset-top));background:#fffaf0}#map input{flex:1;min-width:0;min-height:48px;border:2px solid #7d6a55;border-radius:12px;padding:8px 12px;background:#fff;color:#23180d}#map .b{background:#33261a;color:#fff6e8}#map .go{background:var(--go);color:var(--goink)}
+#mapbox{position:relative;overflow:hidden;min-height:0}#mapcv{position:absolute;inset:0;width:100%;height:100%;touch-action:none}#zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:8px}#zoom .b{width:52px;font-size:22px}
+#hits{position:absolute;left:10px;right:10px;top:6px;max-height:70%;overflow:auto;background:#fffaf0;border-radius:12px;box-shadow:0 6px 24px #0005}#hits button{display:block;width:100%;min-height:48px;text-align:left;background:none;border:0;border-bottom:1px solid #dccfb9;padding:10px 14px;color:#23180d}#hits p{margin:0;padding:12px 14px}
+#map footer{background:#fffaf0;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}#map footer p{margin:0 0 8px}#map footer div{display:flex;gap:8px;flex-wrap:wrap}#map small{display:block;margin-top:8px;color:#5c4a38}#map small a{color:inherit}
+@media(max-height:480px){#side{top:10px;right:142px;grid-auto-flow:column}#mini{width:96px;height:96px}#toast{top:64px}#door{bottom:auto;top:calc(10px + env(safe-area-inset-top))}}
+</style></head>
+<body>
+<canvas id="gl" aria-label="Colorado, from behind your truck"></canvas>
+<div id="ui" class="car" hidden>
+<div id="top"><button id="next" class="b"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="arrow" d="M12 2l7 19-7-5-7 5z"/></svg><span><span id="nextn">Where to?</span><small id="nextd">Tap for the map</small></span></button><p id="where"></p></div>
+<button id="mini" aria-label="Open the map"><canvas width="236" height="236"></canvas></button>
+<div id="side"><button class="b" id="auto" aria-pressed="false">Auto</button><button class="b" id="cam">Camera</button><button class="b" id="time">Day</button><button class="b" id="reset">Reset</button></div>
+<div id="speed"><b id="mph">0</b>mph</div>
+<div id="pad"><i></i></div>
+<div id="acts"><button id="brake">Brake</button><button id="gas">Gas</button><button id="jump" hidden>Jump</button><button id="run" hidden>Run</button></div>
+<button id="door" class="b go">Get out</button><p id="toast" role="status" hidden></p></div>
+<div id="map" hidden><header><input id="q" type="search" enterkeyhint="search" placeholder="Search a place, street or address" aria-label="Search Colorado" autocomplete="off"><button class="b" id="mapx">Close</button></header>
+<div id="mapbox"><canvas id="mapcv" aria-label="Map of Colorado"></canvas><div id="hits" hidden></div><div id="zoom"><button class="b" id="zin" aria-label="Zoom in">+</button><button class="b" id="zout" aria-label="Zoom out">−</button></div></div>
+<footer><p id="pick">Tap the map to choose a spot.</p><div id="pickb"></div><small>Map, photos and hills: <a href="https://www.usgs.gov/the-national-map-data-delivery" target="_blank" rel="noopener">USGS The National Map</a> and <a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain Tiles</a>. Roads: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>, <a href="https://openfreemap.org" target="_blank" rel="noopener">OpenFreeMap</a> © OpenMapTiles. Buildings: Microsoft, Jefferson County and DRCOG. Searches go to OpenStreetMap services.</small></footer></div>
+<div id="load"><h1>Area 350<br>Colorado</h1><p id="lmsg">Getting the real map…</p><div id="bar"><i></i></div><button id="retry" class="b go" hidden style="margin-top:14px;justify-self:start">Try again</button></div>
+<script src="engine.js"></script><script src="world.js"></script><script src="game.js"></script>
+</body></html>
