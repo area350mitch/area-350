@@ -182,5 +182,29 @@ def swat():
     d=3.0;t=T(d);m.add(ramp(engine(d,11,11),.4,.4),17.8,.22,0,.1)          # quiet, just his truck
     m.add(ramp(wail(2.6,620,1250,.4),1.6,.2),20.5,.30,0,.9);m.add(ramp(stereo(rotor,2.6),1.6,.2),20.5,.35,0,.6);m.add(braam(2.6,36.7,.9),20.8,.9,0,.5);m.add(impact(2.4,120,30,3),20.8,.9,0,.4)
     m.out('swat')
+
+def sfx():
+    out=[];tab={};pos=0.
+    def put(name,x,peak=.95):
+        nonlocal pos
+        if x.ndim==1:x=np.stack([x,x],1)
+        x=hp(x.T,38);x=(x-.5*lp(x,85,1)+.8*bp(x,350,4200,1)).T;x=x/np.percentile(np.abs(x),99.8);x=np.tanh(x*1.25);x*=peak/np.abs(x).max();n=len(x);x[-int(.02*SR):]*=np.linspace(1,0,int(.02*SR))[:,None]
+        g=np.zeros((int(.12*SR),2));tab[name]=(round(pos+.12,3),round(n/SR,3));out.extend([g,x]);pos+=.12+n/SR
+    def verb(x,w=.3,d=1.2):
+        m=Mix(len(x)/SR+d);m.add(x,0,1,0,w);t=T(2.);ir=np.stack([nz(2.)*np.exp(-t/.28),nz(2.)*np.exp(-t/.28)],1);ir/=np.sqrt((ir**2).sum(0));return m.dry+np.stack([fftconvolve(m.wet[:,c],ir[:,c])[:m.n] for c in range(2)],1)
+    def laser(d,f0,f1,k,rough):
+        t=T(d);f=f1+(f0-f1)*np.exp(-t/(d*.16));x=sat(np.sin(phase(f))+.6*np.sin(phase(f*1.51))+rough*saw(f*.5),3)*np.exp(-t/(d*.30));x+=bp(nz(d),900,9000)*np.exp(-t/.012)*1.3;x+=np.sin(phase(60+220*np.exp(-t/.03)))*np.exp(-t/.07)*k;return x
+    for i in range(3):put('laser%d'%i,verb(laser(.34,2900+i*260,170+i*12,1.6,.7),.16,.25))
+    for i in range(2):put('foe%d'%i,verb(laser(.42,1300+i*240,70,.9,1.3)+.35*zapp(.42,60),.2,.3))
+    put('blast',verb(laser(.8,1900,48,2.4,1.1)+.6*np.pad(crack(1),(0,SR))[:int(.8*SR)]+.5*zapp(.8,80)*np.exp(-T(.8)/.25),.35,.7))
+    t=T(1.1);put('missile',verb(bp(nz(1.1),200,4200)*np.minimum(t/.05,1)*np.exp(-t/.45)*(1+.4*np.sin(phase(np.full(len(t),38.))))+.8*laser(1.1,420,90,1.,1.4),.2,.5))
+    for i in range(3):
+        d=1.3+i*.1;put('small%d'%i,verb(impact(d,170+i*20,38,4)+.5*stereo(fire,d)[:,0]*np.exp(-T(d)/.5)+.35*np.pad(crack(.8),(0,SR*2))[:int(d*SR)],.22,.5),.85)
+    for i in range(3):
+        d=2.4;put('big%d'%i,verb(impact(d,210,27,5)+.8*stereo(fire,d)[:,0]*np.exp(-T(d)/.8)+.4*np.pad(metal(1.8,60+i*14),(0,SR))[:int(d*SR)]+.5*np.pad(rocks(1.8,40),(int(.1*SR),SR))[:int(d*SR)],.35,.9))
+    d=3.6;put('huge',verb(impact(d,240,22,6)*1.2+stereo(fire,d)[:,0]*np.exp(-T(d)/1.2)+.7*np.pad(metal(2.6,48),(0,SR*2))[:int(d*SR)]+.6*np.pad(braam(3.2,27.5,1.),(0,SR))[:int(d*SR)],.45,1.2))
+    t=T(.6);put('shield',verb(sum(np.sin(2*np.pi*f*t+3*np.sin(2*np.pi*31*t))*np.exp(-t/q)*a for f,q,a in((310,.22,1),(655,.16,.8),(1190,.10,.6),(2380,.06,.4)))+bp(nz(.6),1500,9000)*np.exp(-t/.03)*1.5+impact(.6,110,50,2)*.8,.3,.5))
+    t=T(.25);put('ding',verb(sat(np.sin(2*np.pi*190*t)*np.exp(-t/.03)*2+bp(nz(.25),1800,8000)*np.exp(-t/.018)*1.6,2),.2,.2),.7)
+    y=np.concatenate(out);(y*32000).astype(np.int16).tofile('/tmp/x.raw');subprocess.run(['ffmpeg','-y','-loglevel','error','-f','s16le','-ar',str(SR),'-ac','2','-i','/tmp/x.raw','-b:a','128k','sfx.mp3']);import json;print(json.dumps(tab))
 w=sys.argv[1:] or ['forward','backward','wheel','crash','swat']
 for k in w:globals()[k]()

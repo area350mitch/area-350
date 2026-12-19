@@ -63,8 +63,8 @@ class Gfx {
     this.cv = canvas;
     this.main = this.prog(`#version 300 es
       layout(location=0) in vec3 p; layout(location=1) in vec3 n; layout(location=2) in vec3 c;
-      uniform mat4 uVP,uM,uSVP; uniform vec4 uWind; out vec3 w,nn,cc,lp; out vec4 sp;
-      void main(){ vec4 q=uM*vec4(p,1.); if(uWind.w>0.){ float up=1.-c.y; vec2 g=q.xz+uWind.xy; float s=sin(g.x*.7+uWind.z*1.7)*.6+sin(g.y*1.1+g.x*.4+uWind.z*2.9)*.4; q.xz+=vec2(.9,.4)*(s+.35)*up*uWind.w; } w=q.xyz; lp=p; nn=mat3(uM)*n; cc=c; sp=uSVP*(q+vec4(normalize(mat3(uM)*n+vec3(0,1e-4,0))*.04,0.)); gl_Position=uVP*q; }`,
+      uniform mat4 uVP,uM,uSVP; uniform vec4 uWind,uPull; out vec3 w,nn,cc,lp; out vec4 sp;
+      void main(){ vec4 q=uM*vec4(p,1.); if(uWind.w>0.){ float up=1.-c.y; vec2 g=q.xz+uWind.xy; float s=sin(g.x*.7+uWind.z*1.7)*.6+sin(g.y*1.1+g.x*.4+uWind.z*2.9)*.4; q.xz+=vec2(.9,.4)*(s+.35)*up*uWind.w; vec2 pl=uPull.xy-q.xz; float pd=length(pl); if(pd<uPull.z) q.xz+=pl/max(pd,.05)*up*uPull.w*(1.-pd/uPull.z)*1.6; } w=q.xyz; lp=p; nn=mat3(uM)*n; cc=c; sp=uSVP*(q+vec4(normalize(mat3(uM)*n+vec3(0,1e-4,0))*.04,0.)); gl_Position=uVP*q; }`,
       `#version 300 es
       precision highp float; precision highp sampler2DShadow; uniform sampler2D uPhoto,uTree; uniform float uTS; uniform vec2 uOrg; uniform int uPh,uQ; uniform vec3 uLite,uEraC; uniform float uSnow,uWet,uEraK,uHolo; uniform vec3 uClear; uniform float uSm; uniform vec4 uPL[6]; uniform vec3 uPC[6]; uniform int uPN; uniform vec3 uHeadC,uRimC; uniform vec4 uWind; uniform float uFine;
       in vec3 w,nn,cc,lp; in vec4 sp; out vec4 o;
