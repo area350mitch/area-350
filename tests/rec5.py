@@ -21,6 +21,7 @@ with sync_playwright() as p:
         if dry and n%50==0:ev("SW(1)")
         s=ev("d=>STPP(d)",1/FP)
         if not seen or s!=seen[-1]:seen.append(s);print(n,s,round(n/FP,1),flush=True)
+        if part=="A" and n%260==0:ev("COCK.on=!COCK.on")
         if part=='A' and not ev("!!X1"):break
         if part=='B' and ev("Y&&Y.k=='gov'"):break
         if part=='C' and ev("!Y"):break
