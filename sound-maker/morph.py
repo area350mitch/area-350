@@ -131,5 +131,56 @@ def wheel():   # film seconds after his hand lands: portal 4.45 later, truck lau
     d=IN-GO;t=T(d);f=19+19*(t/d)**.7;e=sat(sum(saw(f*k,R.random())*v for k,v in((1,1),(2,.8),(4,.6),(8,.35)))*.6+bp(nz(d),300,1500)*(saw(f*4)>.3)*.8,2.5);m.add(bp(e,70,2400)*np.minimum(t/.3,1),GO,.75,0,.15);m.add(stereo(riser,d,1.8),GO,.45,0,.3)
     m.add(stereo(whoosh,1.0,1500),IN-.35,1.1,0,.4);m.add(impact(2.6,160,28,4),IN,1.0,0,.5);m.add(stereo(suck,.4),SH-.42,.9,0,.1);m.add(impact(2.4,130,26,5),SH,1.3,0,.6);m.add(crack(1),SH,.8,0,.6)
     m.out('wheel')
-if len(sys.argv)<2:forward();backward()
-wheel()
+def tink(v=1):     # the orb hitting the ground: hard, glassy, with weight under it
+    t=T(.9);x=sum(np.sin(2*np.pi*f*t+R.random()*6)*np.exp(-t/d)*a for f,d,a in((412,.10,.9),(987,.22,.6),(1630,.30,.45),(2710,.20,.35),(4420,.12,.25),(6100,.06,.2)));return x*.35*v+impact(.9,130,50,2)*.4*v+crack(.2)[:1]*0
+def fire(d):
+    t=T(d);s_=np.zeros(len(t));k=R.integers(0,len(t),int(d*26));s_[k]=R.random(len(k))**3;h=T(.02);return bp(nz(d),90,700)*(.6+.4*lp(nz(d),5)*25)*.35+fftconvolve(s_,bp(nz(.02),900,8000)*np.exp(-h/.004))[:len(t)]*1.6
+def engine(d,f0,f1):  # big diesel
+    t=T(d);f=np.linspace(f0,f1,len(t));e=sat(sum(saw(f*k,R.random())*v for k,v in((1,1),(2,.8),(4,.5),(6,.3)))*.6+bp(nz(d),300,1600)*(saw(f*4)>.25)*.9,2.4);return bp(e,70,2600)
+def wail(d,lo=620,hi=1250,r=.28,ph=0):
+    t=T(d);f=lo+(hi-lo)*(.5-.5*np.cos(phase(np.full(len(t),r))+ph));return bp(sat(saw(f)*1.4,2),500,3600)*.5
+def rotor(d,r=11.5):
+    t=T(d);p=(t*r)%1;b=np.exp(-p*9);return sat(lp(nz(d),260)*b*6+bp(nz(d),300,1800)*b*.7,2)
+def squelch(d):     # radio: hiss, a click, and a voice too broken up to make out
+    t=T(d);n=bp(nz(d),700,3200)*.22;f=118*(1+.12*lp(nz(d),3)*60);v=saw(f);a=np.repeat(R.random(int(d*9)+2)>.28,SR//9+1)[:len(t)];c=[480+300*R.random(),1500+700*R.random()]
+    for q in np.array_split(np.arange(len(t)),max(1,int(d*6))):
+        c=[350+500*R.random(),1000+1300*R.random()];z=v[q[0]:q[-1]+1];v[q[0]:q[-1]+1]=bp(z,c[0]*.8,c[0]*1.25)*1.4+bp(z,c[1]*.85,c[1]*1.15)
+    v=bp(sat(v*3,3),450,2900)*lp(a.astype(float),30);x=n+v*.5;x[:int(.02*SR)]+=nz(.02)*.8;x[-int(.09*SR):]+=bp(nz(1)[:int(.09*SR)],900,4000)*1.2;return x
+def ramp(x,a,b):n=len(x);t=np.arange(n)/SR;e=np.minimum(t/a,1)*np.minimum((n/SR-t)/b,1);return x*(e[:,None] if x.ndim>1 else e)
+def doppler(x,c,w):  # comes, passes at c seconds, goes: louder and brighter at the pass, dropping in pitch after
+    t=np.arange(len(x))/SR;g=1/(1+((t-c)/w)**2);k=1+.06*np.tanh(-(t-c)/w);i=np.cumsum(k);i=i/i[-1]*(len(x)-1);y=np.interp(i,np.arange(len(x)),x);pan=np.tanh((t-c)/w*.9);return np.stack([y*np.sqrt((1-pan)/2+.08),y*np.sqrt((1+pan)/2+.08)],1)*g[:,None]
+def crash():
+    H,G=4.4,13.2;m=Mix(33.7);t=T(H)
+    m.add(stereo(lambda:sweeplp(nz(H),250+4200*(t/H)**2.2)),0,0,0,0);w=stereo(lambda:sweeplp(nz(H),250+4500*(t/H)**2)*(.25+.75*(t/H)**1.6));m.add(w,0,.75,0,.1);f=900*(120/900)**((t/H)**1.4)
+    m.add(bp(sat(np.sin(phase(f))+.5*saw(f*.5),2),90,2600)*(.2+.8*(t/H)**1.5),0,.40,0,.3);m.add(fire(H)*(t/H)[:]**.8,0,.5,0,.1);m.add(growl(H,60,36)*(t/H)**2,0,.4,0,.2)
+    for c in(m.dry,m.wet):c[int((H-.07)*SR):int(H*SR)]*=.1
+    m.add(impact(5,240,22,6),H,2.1,0,.4);m.add(metal(2.8,55),H,.55,0,.6);m.add(braam(4.4,27.5,1.1),H+.01,1.0,0,.45);m.add(crack(1),H,1.1,.2,.4);m.add(crack(1),H+.05,.9,-.3,.4);m.add(stereo(rocks,3,120),H+.15,.8,0,.35);m.add(stereo(fire,5)*np.exp(-T(5)/1.8)[:,None],H,1.3,0,.2)
+    for i in range(7):m.add(crack(.8),H+.1+i*.115,.5,R.random()*1.6-.8,.4)     # pines snapping
+    for x,v in((H+.75,1.2),(H+1.35,.8)):m.add(impact(2,170,34,4),x,v,0,.35);m.add(crack(.8),x,.5,0,.4);m.add(stereo(rocks,1.2,36),x+.05,.6,0,.3)
+    d=1.5;m.add(stereo(lambda:bp(nz(d),150,2600)*(1+lp(nz(d),30)*8)*np.exp(-T(d)/.7)),H+1.35,.85,0,.2);m.add(rocks(1.6,60),H+1.5,.5,.3,.3)
+    for x,v in((1.65,1),(2.9,.8),(3.8,.6),(4.45,.45),(4.95,.32),(5.3,.22),(5.6,.15)):m.add(tink(v),H+x,.75,.3-x*.1,.6)     # the orb bouncing away
+    m.add(ramp(stereo(zapp,5,5),.5,2),H+3.5,.10,0,.6);m.add(ramp(stereo(fire,24),1.5,4),H+2.2,.16,0,.15);m.add(ramp(hum(6.4,58.3,.5),2,2),H+2.8,.10,0,.4)
+    q=T(9);m.add(ramp(np.sin(2*np.pi*3350*q)*.5+np.sin(2*np.pi*3371*q)*.4,.6,6)*np.exp(-q/3.5),H+2.6,.06,0,.2)   # ears ringing
+    for i in range(16):b=G-1+i*.98-(i*i)*.006;m.add(impact(.5,74,40,2)*.8,b,.42,0,.12);m.add(impact(.4,62,38,2)*.6,b+.24,.30,0,.12)     # his heart
+    def breath(d,up):t=T(d);e=np.sin(np.pi*(t/d)**(.7 if up else .4))**1.5;return bp(nz(d),380 if up else 260,2300 if up else 1500)*e
+    for b,up,d,v in((G+1.2,1,.7,.5),(G+2.0,0,.9,.7),(G+3.3,1,.5,.4),(G+3.9,0,.35,.8),(G+5.0,1,.8,.5),(G+5.9,0,.9,.6),(G+7.4,1,.6,.45),(G+8.1,0,.8,.6),(G+9.5,1,.6,.4),(G+10.2,0,.9,.6),(G+11.7,1,.6,.35),(G+12.4,0,.8,.45),(G+14,0,.7,.35)):m.add(breath(d,up),b,v*.55,0,.1)
+    def scrape(d):t=T(d);return bp(nz(d),220,3000)*np.abs(lp(nz(d),11)*14)*np.sin(np.pi*t/d)+rocks(d,int(d*16))*.4
+    for b,d,v in((G+2.2,.8,.6),(G+3.0,.7,.6),(G+6,1.0,.6),(G+7.1,.7,.5),(G+9,1.1,.6),(G+11.2,.8,.5),(G+12.6,.6,.4)):m.add(scrape(d),b,v*.6,R.random()*.6-.3,.12)
+    m.add(impact(1,110,40,3),G+4.22,.9,0,.15);m.add(scrape(.5),G+4.2,.7,0,.1)
+    d=4.2;t=T(d);m.add(ramp(stereo(lambda:sat(sum(saw(np.full(len(t),55.)*k*(1+.10*np.exp(-t/1.5)),R.random()) for k in(1,1.012,1.5,2.02))*.4,2)*(.6+.4*np.sin(phase(np.full(len(t),6.5))))),1.1,1.4),G+16.1,.30,0,.8);m.add(braam(3.2,36.7,.5),G+16.9,.5,0,.7)
+    m.out('crash')
+def swat():
+    m=Mix(23.2)
+    for i in range(7):
+        c=2.0+i*.48;e=engine(4.4,34,36)*.7+bp(nz(4.4),200,2600)*.45;m.add(doppler(e,2.2,.34),c-2.2 if c>2.2 else 0,.85 if c>2.2 else .6,0,.2)
+    m.add(doppler(wail(6.6),2.6,1.1),0,.55,0,.5);m.add(doppler(wail(6.6,500,1500,3.2),3.3,.9),.4,.35,0,.5);m.add(doppler(np.pad(nz(.3)*0,(0,SR*3))[:SR*3]+impact(3,80,38,2),.3,1),1.6,.5,0,.3)
+    d=3.5;m.add(ramp(stereo(engine,d,38,44),.05,.2),3.6,.55,0,.12);m.add(ramp(stereo(lambda:bp(nz(d),120,900)),.05,.2),3.6,.35,0,.1);m.add(ramp(wail(d,620,1250,.35,1.5),.05,.2),3.6,.30,-.3,.4)
+    d=3.6;m.add(ramp(stereo(engine,d,30,34),.05,.2),7.0,.28,0,.2);m.add(ramp(stereo(rotor,d),.05,.2),7.0,.55,0,.2);m.add(ramp(wail(d,620,1250,.3,.5),.05,.2),7.0,.26,.2,.6);m.add(ramp(wail(d,700,1400,.22,2),.05,.2),7.0,.18,-.5,.6)
+    m.add(doppler(rotor(3.8)*1.2,2.15,.62),10.5,1.5,0,.25);m.add(doppler(rotor(3.8,12.4),2.75,.6),10.5,1.0,0,.25);m.add(doppler(lp(nz(3.8),500)*2.2+bp(nz(3.8),900,5000)*.4,2.2,.4),10.5,.8,0,.3);m.add(ramp(wail(3.6,620,1250,.3,2),.05,.2),10.6,.20,.4,.7)
+    d=3.4;m.add(ramp(stereo(engine,d,38,50),.05,.04),14.2,.65,0,.12);m.add(ramp(stereo(rotor,d),.05,.04),14.2,.40,0,.2);m.add(ramp(wail(d,620,1300,.4),.05,.04),14.2,.42,-.3,.4);m.add(ramp(wail(d,500,1500,3.4),.05,.04),14.2,.28,.4,.4);m.add(ramp(stereo(riser,d,1.6),.05,.02),14.2,.45,0,.3);m.add(impact(2.4,150,30,4),17.6,.9,0,.5)
+    for a,d in((.15,2.5),(3.75,2.5),(7.05,2.4),(10.75,2.2),(14.35,2.5)):m.add(squelch(d),a,.85,0,.06)
+    d=3.0;t=T(d);m.add(ramp(engine(d,11,11),.4,.4),17.8,.22,0,.1)          # quiet, just his truck
+    m.add(ramp(wail(2.6,620,1250,.4),1.6,.2),20.5,.30,0,.9);m.add(ramp(stereo(rotor,2.6),1.6,.2),20.5,.35,0,.6);m.add(braam(2.6,36.7,.9),20.8,.9,0,.5);m.add(impact(2.4,120,30,3),20.8,.9,0,.4)
+    m.out('swat')
+w=sys.argv[1:] or ['forward','backward','wheel','crash','swat']
+for k in w:globals()[k]()
