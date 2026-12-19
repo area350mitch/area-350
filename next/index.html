@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<title>Area 350: Colorado</title><meta name="robots" content="noindex"><meta name="theme-color" content="#17130f">
+<title>Area 350: map test</title><meta name="robots" content="noindex"><meta name="theme-color" content="#17130f">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Chakra+Petch:wght@400;500;600;700&family=Inter:wght@500;600;700;800&family=Share+Tech+Mono&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#f3e8ff;--dark:#0b0014e0;--line:#bf5fff99;--go:#ff2a3d;--goink:#0b0014}
@@ -107,6 +107,7 @@ body:has(#map.d3:not([hidden])) #ui{visibility:hidden!important}body:has(#map.d3
 function trouble(e) { if (window.S_READY) return; const m = document.getElementById('lmsg'), gl = document.createElement('canvas').getContext('webgl2'); m.textContent = gl ? 'The game could not start: '+(e && (e.message || e.reason?.message) || 'a file did not load')+'.' : 'This browser cannot show 3D graphics. Try Chrome on your phone or computer.'; }
 addEventListener('error', trouble, true); addEventListener('unhandledrejection', trouble);
 </script>
+<script>try { if (!localStorage['a350next.how']) { localStorage['a350next.how'] = '1'; } } catch {}</script>
 <script src="engine.js"></script><script src="streets.js"></script>
 <script src="world.js"></script><script src="game.js"></script><script src="life.js"></script><script src="more.js"></script><script src="room.js"></script><script src="sky.js"></script><script src="suit.js"></script><script src="look.js"></script><script src="feel.js"></script><script src="maps.js"></script><script src="truck.js"></script><script src="story.js"></script><script src="towns.js"></script><script src="realms.js"></script><script src="voice.js"></script><script src="radio.js"></script><script src="camp.js"></script><script src="guide.js"></script><script src="wild.js"></script><script src="fun.js"></script><script src="fun2.js"></script><script src="fun3.js"></script><script src="hud.js"></script><script src="ships.js"></script><script src="scene1.js"></script><script src="scene2.js"></script>
 <script src="signs.js"></script>
