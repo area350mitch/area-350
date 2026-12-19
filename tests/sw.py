@@ -16,7 +16,7 @@ with sync_playwright() as p:
             for n in(4,14,14,5,6,8):ev("n=>AD(n)",n);sh('c')
         else:ev("n=>AD(n)",float(sys.argv[2]) if len(sys.argv)>2 else 5);ev("ufoTick(31);Y.uGo=1")
         ev("if(Y&&Y.k!='portal')portalFilm()")
-        for t in(3.5,4.2,4.65,5.1,5.9,7.6):to(t);sh(t)
+        for t in(4.2,5.1,9.2,10.6,11.8,12.9,13.5,14.4,20.4,21.6,22.6,23.9):to(t);sh(t)
         if sys.argv[1]=="chase":ev("(()=>{const r=render;render=()=>{};while(CUT)tick(.05,performance.now()/1000);render=r})()");time.sleep(2);sh('end');print(ev("JSON.stringify([J.act,!!HOOK.realm,$('sheetT')?.textContent])"))
     while len(I)%6:I.append(I[0]*0)
     cv2.imwrite('sw.jpg',np.vstack([np.hstack(I[i:i+6]) for i in range(0,len(I),6)]));b.close()
