@@ -1,0 +1,8 @@
+from t1 import *
+with sync_playwright() as p:
+    b,g=page(p,390,780);g.evaluate(SETTLE);g.wait_for_function("TK");g.evaluate("setInterval=()=>0;$('sheet').hidden=true;clockOf=()=>Date.parse('2026-12-18T19:00:00Z');skyTick();WX.kind='clear';animals=()=>{};GD=null;J.tours={asked:1};mibT=1e9")
+    run=lambda n=4,d=.05:g.evaluate(f"((n,d)=>{{let t=performance.now()/1000;const r=render;for(let i=0;i<n;i++){{render=i==n-1?r:()=>{{}};tick(d,t+i*d)}}render=r}})({n},{d})")
+    g.evaluate("toRoad(0,0,0);S.foot=true;hudMode();guy.x=car.x-12;guy.z=car.z+4;guy.y=world.land(guy.x,guy.z);for(let i=0;i<80;i++)blend(.1);herd.push({k:'bigfoot',x:guy.x-5,z:guy.z+1,y:world.land(guy.x-5,guy.z+1),yaw:.1,v:0,t:99,go:false,run:0,st:.6,s:.5,tame:true});HOOK.clear=[guy.x-3,guy.z,14];S.eyes=true;aimAt=herd.at(-1)")
+    run(3);g.screenshot(path='n_v0.png')
+    g.evaluate("HOOK.clear=null;herd.length=0;aimAt=null;S.eyes=false;S.foot=false;car.v=0;callMib()");run(160);g.wait_for_timeout(3000);run(40);print(g.evaluate("MIB&&[MIB.st,(MIB.men||[]).length]"))
+    g.evaluate("$('sheet').hidden=true;S.foot=true;hudMode();guy.x=MIB.x+Math.cos(MIB.yaw)*4-Math.sin(MIB.yaw)*5.5;guy.z=MIB.z+Math.sin(MIB.yaw)*4+Math.cos(MIB.yaw)*5.5;guy.y=world.land(guy.x,guy.z);S.eyes=true;aimAt={x:MIB.x+Math.cos(MIB.yaw)*1.5,z:MIB.z+Math.sin(MIB.yaw)*1.5,y:MIB.y-.3}");run(3);g.evaluate("$('sheet').hidden=true");g.evaluate('$("toast").hidden=true');g.screenshot(path='n_v1.png');g.evaluate("guy.x=MIB.x+Math.cos(MIB.yaw)*6.5;guy.z=MIB.z+Math.sin(MIB.yaw)*6.5;aimAt={x:MIB.men[1].x,z:MIB.men[1].z,y:MIB.y+.15}");run(2);g.evaluate("$('sheet').hidden=true");g.screenshot(path='n_v2.png');b.close()

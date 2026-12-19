@@ -1,0 +1,9 @@
+from t1 import *
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);c=b.new_context(viewport={'width':390,'height':780},timezone_id='America/Denver');c.route(lambda u:'127.0.0.1' not in u,fake.handle)
+    c.add_init_script("localStorage['a350co.spot']='%s';localStorage['a350co.how']='1'"%json.dumps(dict(lon=-105.3187,lat=39.6331,yaw=0)));g=c.new_page();E=[];g.on('pageerror',lambda e:print('ERR',str(e)[:300]));g.on('console',lambda m:E.append(m.text[:200]) if m.type in('warning','error') and 'ERR_' not in m.text else 0);g.goto('http://127.0.0.1:8399/index.html');g.wait_for_function('S.ready&&SU',timeout=110000);g.evaluate("S.stop=true");g.evaluate(SETTLE)
+    T="clockOf=()=>Date.parse('2026-12-18T19:00:00Z');skyTick();WX.kind='clear';for(let i=0;i<90;i++)blend(.1);herd.length=0;animals=()=>{};"
+    g.evaluate(T+"door()");n=0
+    for js in ["S.look=guy.yaw+Math.PI-.4;guy.v=0;","guy.v=1.4;guy.x=car.x-Math.sin(car.yaw)*-7;guy.z=car.z+Math.cos(car.yaw)*-7;guy.y=world.ground(guy.x,guy.z);S.look=guy.yaw+Math.PI-1.1;","guy.v=3.2;guy.x=car.x-Math.sin(car.yaw)*-7;guy.z=car.z+Math.cos(car.yaw)*-7;guy.y=world.ground(guy.x,guy.z);S.look=guy.yaw+Math.PI-1.1;","guy.v=7.5;guy.x=car.x-Math.sin(car.yaw)*-7;guy.z=car.z+Math.cos(car.yaw)*-7;guy.y=world.ground(guy.x,guy.z);S.look=guy.yaw+Math.PI-1.1;","guy.v=0;look='suitr';S.look=guy.yaw+Math.PI+.5;"]:
+        g.evaluate("()=>{"+js+"S.tilt=.1;camNow=null;const v=guy.v,r=moreTick;for(let i=0;i<14;i++){SU.at=performance.now()-60;suitPose(performance.now())}render(1,.016)}");g.screenshot(path=f'e{n}.png');n+=1
+    g.evaluate("look='suit';guy.v=0;makeCamp();S.sit||sitDown();S.look=guy.yaw+Math.PI-.9;S.tilt=.12;camNow=null;for(let i=0;i<10;i++)suitPose(performance.now()+i*50);tick(.016,2)");g.screenshot(path=f'e{n}.png');print(E);b.close()

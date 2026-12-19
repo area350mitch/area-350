@@ -1,0 +1,10 @@
+from t1 import *
+with sync_playwright() as p:
+    b,g=page(p,390,780);g.evaluate(SETTLE);g.wait_for_function("TK&&SU");ev=g.evaluate;ev("setInterval=()=>0;$('sheet').hidden=true;GD=null;J.tours={asked:1,engine:1,time:1};clockOf=()=>Date.parse('2026-12-19T01:30:00Z');skyTick();WX.kind='clear';realWeather=()=>{};animals=()=>{};mibT=slideT=copW=ckT=1e9;for(let i=0;i<90;i++)blend(.1)")
+    run=lambda n=4,d=.05:ev(f"((n,d)=>{{let t=performance.now()/1000;const r=render;for(let i=0;i<n;i++){{render=i==n-1?r:()=>{{}};tick(d,t+i*d)}}render=r}})({n},{d})")
+    def sh(n):ev("white(0);$('toast').hidden=true;$('sheet').hidden=true");g.screenshot(path=f'/home/claude/cotest/n_{n}.png')
+    run(90);print(ev("[HO.l.length,light.head]"));ev("(()=>{let q=HO.l[0];S.foot=true;hudMode();let b=null;for(const r of [16,20,26])for(let a=0;a<6.2&&!b;a+=.3){const x=q[0]+Math.cos(a)*r,z=q[2]+Math.sin(a)*r;if(openAt(x,z,2))b=[x,z]}guy.x=b[0];guy.z=b[1];guy.y=world.land(...b);S.look=Math.atan2(q[2]-b[1],q[0]-b[0]);S.tilt=0})()");run(60);sh('Ja')
+    ev("fireworks(40)");
+    for i in range(3):run(45);sh('J'+'bcd'[i])
+    ev("HO.on=0;HO.shells=[];J.suits=Object.keys(BONUS);S.tilt=.25;enterRealm(planetRoom('moon'))");run(6);ev("S.tilt=.1;S.look=.6");run(2);sh('Je');ev("leaveRealm(true);enterRealm(planetRoom('mars'))");run(8);sh('Jf');ev("leaveRealm(true);FX.night=0;clockOf=()=>Date.parse('2026-08-18T19:00:00Z');skyTick();for(let i=0;i<90;i++)blend(.1);S.foot=false;hudMode();toRoad(0,0,0);car.v=0;HOOK.clr=()=>[car.x,car.z,60];J.mud=1;hitch('boat')");run(6);ev("S.cam=0;S.look=2.2;S.tilt=.2");run(2);sh('Jg')
+    ev("J.mud=0;TOW=null;herd.push({k:'cow',x:car.x+Math.cos(car.yaw)*9,z:car.z+Math.sin(car.yaw)*9,y:car.y,yaw:car.yaw+1.5,v:0,t:99,st:0,s:0});S.foot=true;hudMode();guy.x=car.x+Math.cos(car.yaw)*5;guy.z=car.z+Math.sin(car.yaw)*5;guy.y=car.y;S.look=car.yaw;J.pet='blob';PT2=null");run(3);ev("if(PT2){PT2.x=guy.x+Math.cos(S.look)*1.5-Math.sin(S.look)*1;PT2.z=guy.z+Math.sin(S.look)*1.5+Math.cos(S.look)*1;PT2.v=0}");run(1);sh('Jh');print('gl',ev('gl.getError()'));b.close()

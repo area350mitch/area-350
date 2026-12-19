@@ -1,0 +1,4 @@
+from t1 import *
+with sync_playwright() as p:
+    b,g=page(p,412,860);ev=g.evaluate;ev("$('sheet').hidden=true;GD=null;J.askedSpark=1;clockOf=()=>Date.parse('2026-06-20T15:30-06:00');S.gx=1;skyTick();for(let i=0;i<90;i++)blend(.1);Object.assign(car,{x:-100,z:-22.5,yaw:0});car.y=world.ground(car.x,car.z);settle(1);0")
+    print(ev(SETTLE)[:60]);print(ev("()=>{const px=new Uint8Array(4),R=[];for(let i=0;i<9;i++){const t=performance.now();render(t/1000,.016);gl.readPixels(0,0,1,1,gl.RGBA,gl.UNSIGNED_BYTE,px);R.push(performance.now()-t)}R.sort((a,b)=>a-b);const t0=performance.now();for(let i=0;i<60;i++)for(const f of HOOK.tick)f(.016,i/60);return 'frame ms '+R[4].toFixed(0)+' tick '+((performance.now()-t0)/60).toFixed(2)+' verts '+world.show.reduce((a,t)=>a+['mesh','road','paint','houses','extra','walk','trees'].reduce((q,k)=>q+(t[k]?.n||0),0),0)}"));b.close()
