@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Area 350: map check</title>
+<style>body{font:16px/1.5 system-ui;margin:16px;max-width:60ch}li{margin:6px 0}</style><h1>Map check</h1><p>Tests every live map source at six places in Colorado.</p><ul id="l"></ul><p id="d">Working…</p>
+<script src="engine.js"></script><script src="world.js"></script><script>
+const add = t => { const e = document.createElement('li'); e.textContent = t; document.getElementById('l').append(e); };
+addEventListener('error', e => add('Script error: '+e.message));
+(async () => {
+  add('3D graphics: '+(document.createElement('canvas').getContext('webgl2') ? 'yes' : 'not in this browser'));
+  const ok = async (n, f) => { const t = performance.now(); try { add(`${n}: ${await f()} (${Math.round(performance.now()-t)} ms)`); } catch (e) { add(`${n}: FAILED ${e.message || e}`); } };
+  const pic = async u => { const im = await createImageBitmap(await get(u, 'blob', 0)), c = document.createElement('canvas'); c.width = im.width; c.height = im.height; const x = c.getContext('2d'); x.drawImage(im, 0, 0); return [im, x.getImageData(im.width/2, im.height/2, 1, 1).data]; };
+  let tiles; await ok('Road map address', async () => { tiles = (await get(SOURCES.map, 'json', 0)).tiles[0]; return 'ok'; });
+  for (const [n, la, lo] of [['Durango', 37.2753, -107.8801], ['Denver', 39.7392, -104.9903], ['Pikes Peak', 38.8409, -105.0423], ['Grand Junction', 39.0639, -108.5506], ['Evergreen', 39.6333, -105.3172], ['Lamar', 38.0872, -102.6207]]) {
+    const T = z => [z, Math.floor((lo+180)/360*2**z), Math.floor((1-Math.asinh(Math.tan(la*Math.PI/180))/Math.PI)/2*2**z)];
+    await ok(n+' photo', async () => { const [im, d] = await pic(SOURCES.photo(...T(16))); return `${im.width} px, color ${d.slice(0, 3)}`; }); await ok(n+' sharp photo', async () => { const [im, d] = await pic(SOURCES.sharp(...T(16), 1024)); return `${im.width} px, color ${d.slice(0, 3)}`; });
+    await ok(n+' height', async () => { const [, d] = await pic(SOURCES.hills(...T(14))); return Math.round((d[0]*256+d[1]+d[2]/256-32768)*3.28084).toLocaleString()+' ft'; });
+    await ok(n+' roads', async () => { const [z, x, y] = T(14), R = readTile(await get(tiles.replace('{z}', z).replace('{x}', x).replace('{y}', y), 'arrayBuffer', 0), ['transportation', 'transportation_name', 'water', 'building', 'place']); const c = {}; for (const f of R.transportation || []) c[f.p.class] = (c[f.p.class] || 0)+1; return JSON.stringify(c)+' names '+(R.transportation_name || []).slice(0, 3).map(f => f.p.name).join(', ')+', map buildings '+(R.building || []).length; });
+    for (const [k, u, f] of [['houses', SOURCES.houses, 'OBJECTID'], ['county houses', SOURCES.jeffco, 'bldg_height,bldg_type']]) if (k === 'houses' || n === 'Evergreen') await ok(n+' '+k, async () => { const j = await get(`${u}?where=1%3D1&geometry=${lo-.008},${la-.006},${lo+.008},${la+.006}&geometryType=esriGeometryEnvelope&inSR=4326&outSR=4326&spatialRel=esriSpatialRelIntersects&outFields=${f}&resultOffset=0&resultRecordCount=2000&f=geojson`, 'json', 0); return j.features ? j.features.length+' found' : JSON.stringify(j).slice(0, 160); }); }
+  await ok('Directions Denver to Durango', async () => { const j = await get('https://router.project-osrm.org/route/v1/driving/-104.9903,39.7392;-107.8801,37.2753?overview=full&geometries=geojson', 'json', 0); return Math.round(j.routes[0].distance/1609)+' miles, '+j.routes[0].geometry.coordinates.length+' points'; });
+  await ok('Search 1', async () => { const r = await fetch('https://photon.komoot.io/api/?q=Silverton&limit=3&bbox=-109.06,36.99,-102.04,41.01'); if (!r.ok) throw r.status; return (await r.json()).features.map(f => f.properties.name).join(', '); });
+  await ok('Search 2', async () => { const r = await fetch('https://nominatim.openstreetmap.org/search?q=Silverton&format=jsonv2&limit=3&bounded=1&viewbox=-109.06,41.01,-102.04,36.99'); if (!r.ok) throw r.status; return (await r.json()).map(p => p.display_name).join(' / '); });
+  document.getElementById('d').textContent = 'All done.';
+})();
+</script></html>
