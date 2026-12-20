@@ -1,0 +1,18 @@
+from playwright.sync_api import sync_playwright
+import base64,glob
+F=lambda p:base64.b64encode(open(glob.glob('/home/claude/fonts/g/ofl/'+p)[0],'rb').read()).decode()
+fs=dict(st='bigshouldersstencildisplay/*.ttf',lg='leaguegothic/*.ttf',ci='cinzel/*.ttf',bo='blackopsone/*.ttf',ss='sairastencilone/*.ttf',gr='gruppo/*.ttf',un='unbounded/*.ttf',go='goldman/*Bold.ttf')
+css=''.join(f"@font-face{{font-family:{k};src:url(data:font/ttf;base64,{F(v)});font-weight:100 900}}" for k,v in fs.items())
+steel='background:linear-gradient(178deg,#f4f6f8 8%,#9aa3ad 38%,#4b535c 52%,#c9d0d6 62%,#6b747e 92%);-webkit-background-clip:text;color:transparent;filter:url(#worn) drop-shadow(0 2px 0 #000a)'
+C=[('T1','Bunker stencil',f'<b style="font:900 104px/1 st;{steel};letter-spacing:.01em">AREA 350</b>'),
+('T2','Wide movie title','<b style="font:400 50px/1 gr;color:#eef4ff;letter-spacing:.42em;margin-right:-.42em;text-shadow:0 0 18px #7db4ff88">AREA 350</b>'),
+('T3','Restricted area sign','<div style="background:#e9e4d6;padding:10px 18px 12px;filter:url(#worn);box-shadow:inset 0 0 40px #5a3a1a66"><div style="background:#b3161b;color:#f5f0e4;font:900 26px/1.15 st;text-align:center;letter-spacing:.14em">RESTRICTED</div><b style="font:900 82px/1 st;color:#16161a">AREA 350</b></div>'),
+('T4','Tall and heavy',f'<b style="font:400 138px/.9 lg;color:#e8e2d6;letter-spacing:.015em;filter:url(#worn)">AREA 350</b>'),
+('T5','Burned metal','<b style="font:400 70px/1 bo;background:linear-gradient(180deg,#ffd9a0,#ff7a1e 40%,#7a1a06 72%,#1a0604);-webkit-background-clip:text;color:transparent;filter:url(#worn) drop-shadow(0 0 16px #ff5a1466)">AREA 350</b>'),
+('T6','Cut steel',f'<b style="font:400 78px/1 ss;{steel}">AREA 350</b>'),
+('T7','Edge of light','<b style="font:700 72px/1 ci;color:#05070c;letter-spacing:.04em;text-shadow:0 -1.5px 0 #e6f1ff,0 -3px 16px #8fc0ff,0 -1px 5px #bcd8ff">AREA 350</b>'),
+('T8','Big number','<div style="text-align:center;filter:url(#worn)"><div style="font:800 30px/1 st;letter-spacing:.62em;margin-right:-.62em;color:#cfd6dd">AREA</div><b style="font:900 170px/.86 st;'+steel+'">350</b></div>')]
+h='<style>'+css+'body{margin:0;background:#000;width:1000px;display:grid;grid-template-columns:1fr 1fr;font-family:Inter,Roboto,sans-serif}.c{height:290px;position:relative;display:grid;place-items:center;border:1px solid #1b2028;background:radial-gradient(120% 60% at 50% 118%,#2d5f9c 0,#0b1d36 34%,#02040a 62%)}.c::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 20% 30%,#fff,#0000),radial-gradient(1px 1px at 70% 18%,#fff,#0000),radial-gradient(1px 1px at 44% 62%,#aac,#0000),radial-gradient(1px 1px at 86% 48%,#fff,#0000),radial-gradient(1px 1px at 9% 72%,#ccd,#0000),radial-gradient(1px 1px at 58% 12%,#99a,#0000)}.l{position:absolute;left:14px;top:10px;color:#fff;font-size:24px;font-weight:800}.l span{font-size:15px;font-weight:500;color:#9aa6b4;margin-left:8px}</style><svg width=0 height=0 style="position:absolute"><filter id=worn><feTurbulence type=fractalNoise baseFrequency=".09 .22" numOctaves=4 seed=8 result=n /><feColorMatrix in=n values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -11 7.6"/><feComposite in=SourceGraphic operator=in /></filter></svg>'+''.join(f'<div class=c><div class=l>{a}<span>{b}</span></div>{x}</div>' for a,b,x in C)
+open('t.html','w').write(h)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']);g=b.new_page(viewport=dict(width=1004,height=1168),device_scale_factor=1.5);g.goto('file:///home/claude/fonts/t.html');g.wait_for_timeout(800);g.screenshot(path='Titles T1 to T8.jpg',type='jpeg',quality=90);b.close()
