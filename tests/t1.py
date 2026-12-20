@@ -3,7 +3,7 @@ from playwright.sync_api import sync_playwright
 PORT=int(os.environ.get('PORT',8399))
 class Q(http.server.SimpleHTTPRequestHandler):
     def log_message(s,*a):pass
-s=http.server.ThreadingHTTPServer(('127.0.0.1',PORT),functools.partial(Q,directory=os.environ.get('CO','/home/claude/co')));threading.Thread(target=s.serve_forever,daemon=True).start()
+s=http.server.ThreadingHTTPServer(('127.0.0.1',PORT),functools.partial(Q,directory=os.environ.get('CO','/home/claude/co3')));threading.Thread(target=s.serve_forever,daemon=True).start()
 def page(p,w=900,h=620,spot=(-105.3187,39.6331,0)):
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']);c=b.new_context(viewport={'width':w,'height':h});c.route(lambda u:'127.0.0.1' not in u,fake.handle)
     c.add_init_script("if(!localStorage['a350co.spot'])localStorage['a350co.spot']='%s',localStorage['a350co.how']='1'"%json.dumps(dict(lon=spot[0],lat=spot[1],yaw=spot[2])));g=c.new_page();g.on('pageerror',lambda e:print('ERR',e));g.on('console',lambda m:print('C',m.text[:300]) if m.type in('error','warning') else 0)

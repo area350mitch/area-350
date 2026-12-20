@@ -9,7 +9,7 @@ let look2 = keep.get('look2') || 'life'; const PP2 = { w: 0, h: 0 };
 const FULL = `#version 300 es
 out vec2 u; void main(){ vec2 p=vec2((gl_VertexID<<1)&2,gl_VertexID&2); u=p; gl_Position=vec4(p*2.-1.,0.,1.); }`, HEAD2 = `#version 300 es
 precision highp float; in vec2 u; out vec4 o; uniform sampler2D uC,uD,uA,uB; uniform vec4 uP; uniform vec2 uPx;
-float lz(vec2 q){ float d=texture(uD,q).r*2.-1.; return 2.*uP.z*uP.w/(uP.w+uP.z-d*(uP.w-uP.z)); } vec3 vp(vec2 q){ float z=lz(q); return vec3((q*2.-1.)*uP.xy*z,z); }
+float lz(vec2 q){ float d=texture(uD,q).r*2.-1.; return 2.*uP.z*uP.w/(uP.w+uP.z-d*(uP.w-uP.z)); } vec3 vp(vec2 q){ /* read the middle of a dot, so flat ground has no stripes */ q=(floor(q/uPx)+.5)*uPx; float z=lz(q); return vec3((q*2.-1.)*uP.xy*z,z); }
 `;
 const pAO = gfx.prog(FULL, HEAD2+`float h(vec2 p){ return fract(52.9829189*fract(dot(p,vec2(.06711056,.00583715)))); }
 void main(){ vec3 p=vp(u); if(p.z>220.){ o=vec4(1.); return; } vec3 a=vp(u+vec2(uPx.x,0))-p,b=p-vp(u-vec2(uPx.x,0)),c=vp(u+vec2(0,uPx.y))-p,d=p-vp(u-vec2(0,uPx.y)); vec3 dx=abs(a.z)<abs(b.z)?a:b,dy=abs(c.z)<abs(d.z)?c:d; vec3 n=normalize(cross(dy,dx)); float R=clamp(p.z*.06,.55,2.2),rs=min(R/(p.z*uP.y)*.5,.16),r0=h(gl_FragCoord.xy)*6.283,s=0.; for(int i=0;i<12;i++){ float k=(float(i)+.5)/12.,g=r0+k*21.99; vec3 v=vp(u+vec2(cos(g),sin(g)*uPx.y/uPx.x)*rs*k)-p; float f=max(R*R-dot(v,v),0.)/(R*R); s+=f*f*max(dot(v,n)-.0016*p.z-.055,0.)/(dot(v,v)+.02)*length(v); } o=vec4(vec3(clamp(1.-s*.42,0.,1.)),1.); }`);

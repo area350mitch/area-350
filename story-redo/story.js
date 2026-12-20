@@ -6,7 +6,7 @@ let CUT = null; function film(F) { if (CUT) endFilm(); stopInp(); S.anim = null;
 function endFilm() { const c = CUT; if (!c) return; CUT = null; FX.lock = false; FX.night = 0; HOOK.cam = null; $('cine').hidden = true; $('ui').classList.remove('off'); $('white').style.opacity = 0; camNow = null; c.end?.(); labels(); }
 $('skip').onclick = endFilm; const white = v => $('white').style.opacity = v;
 HOOK.tick.push(dt => { const c = CUT; if (!c) return; c.t += calm ? dt*1.6 : dt; c.on?.(c.t, dt); for (let i = c.cap.length-1; i >= 0; i--) if (c.t >= c.cap[i][0]) { if (c.n !== i) { c.n = i; $('cap').textContent = c.cap[i][1]; } break; } if (CUT === c && c.t > c.len) endFilm(); });
-{ HOOK.cam = null; const r0 = render; render = (t, dt) => { HOOK.cam = CUT?.cam ? () => { const q = CUT.cam(CUT.t); return lookCam(q[0], q[1], q[2] || .95, .3); } : HOOK.cam2 || null; r0(t, dt); }; }
+{ HOOK.cam = null; const r0 = render; render = (t, dt) => { HOOK.cam = CUT?.cam ? () => { const q = CUT.cam(CUT.t); return lookCam(q[0], q[1], q[2] || .95, .3); } : RAM.cam || HOOK.cam2 || null; r0(t, dt); }; }
 
 /* ---- the ship: a smooth hull with light rings ---- */
 function lathe(g, P, n, col) { const N = P.map((p, i) => { const a = P[Math.max(0, i-1)], b = P[Math.min(P.length-1, i+1)], l = Math.hypot(b[0]-a[0], b[1]-a[1]) || 1; return [(b[1]-a[1])/l, -(b[0]-a[0])/l]; }); for (let i = 0; i < P.length-1; i++) for (let k = 0; k < n; k++) { const A = k/n*6.2832, B = (k+1)/n*6.2832, at = (j, q) => [P[j][0]*Math.cos(q), P[j][1], P[j][0]*Math.sin(q), N[j][0]*Math.cos(q), N[j][1], N[j][0]*Math.sin(q)], c = typeof col === 'function' ? col(i, k) : col; for (const [j, q] of [[i, A], [i+1, A], [i+1, B], [i, A], [i+1, B], [i, B]]) g.v.push(...at(j, q), ...c); } }
