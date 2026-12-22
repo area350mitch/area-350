@@ -127,3 +127,11 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - Final act: all 8 legs on skeleton -> cockpit signal -> Smile steals cockpit -> chase -> fight in Smile's ship as it lifts off -> ending (user decides) -> credits.
 - Post-game: free roam with all powers, secret 4th room, collectible gold totals, replay missions for 3 stars.
 - Polish: music, voice lines, loading tips, phone performance pass, bug sweep.
+### FINAL FIGHT (approved: all, 2026-12-22)
+1 Chase: Smile's ship lifts off with cockpit on tentacles; truck chase through mountains at night, creatures drop on road; good guy + dog help; CIA SWAT shooting at everyone.
+2 Boarding: Spark portal or gold hover onto ship; living ship interior (breathing walls, grin painted everywhere), fight Smile Soldiers to the core.
+3 Smile phase 1: dark orb eats the light, only his grin glows; night-vision scope to track; shoot purple cracks.
+4 Tug of war: he grabs the gauntlet, three orbs pull, mash to hold, ship tearing apart.
+5 Cockpit recognizes Crushy, powers on, blasts The Smile (your ship chooses you).
+6 Last blast: Spark fully obeys, charge arm blast as he crawls closer grinning; fire; ending choice here.
+Extras: Cross Mouth (neon villain) crashes the fight (3-way); ship falls back to Earth, ends in the Guanella Pass crash crater (full circle); truck's heroic ramp moment.
