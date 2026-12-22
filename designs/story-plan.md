@@ -135,3 +135,19 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 5 Cockpit recognizes Crushy, powers on, blasts The Smile (your ship chooses you).
 6 Last blast: Spark fully obeys, charge arm blast as he crawls closer grinning; fire; ending choice here.
 Extras: Cross Mouth (neon villain) crashes the fight (3-way); ship falls back to Earth, ends in the Guanella Pass crash crater (full circle); truck's heroic ramp moment.
+### Final fight extras (approved all)
+- Night before: truck roof stargazing with the dog; good guy reveals who he is. Gearing up at the rack (every gun + leg).
+- Smile shows visions of past places; echoes of crawlers + ice thing return; camper owner's ONE appearance rams a creature ("NOW we're even!"); CIA agent sees Smile's real face and switches sides (SWAT shoots the ship); saved gold = longer final Spark blast; each built gun hurts a different part of The Smile.
+- After the blast: silence, white fade, wake in Guanella Pass crater; ship rebuilds itself around Crushy (8 legs + cockpit); ending choice; post-credits: something far in space picks up the orb signal (sequel hook).
+### FIXES (approved, these override older lines above)
+1 Camper owner appears ONCE only: final fight ram. No notes/hiding/side mission. (Side mission #6 dropped.)
+2 SWAT commander + CIA agent merged: ONE CIA agent who leads SWAT, scarred and stubborn.
+3 Spark powers come ONLY from gold; story shows the first time each happens.
+4 Cockpit: on crash the ship broke apart, Spark threw Crushy clear, cockpit buried itself deep and went silent; only all 8 legs together can find its signal.
+5 Vault ship piece restyled as a leg joint.
+6 Smile appearances limited to: road block, vault, static "Cute toy", one bunker dream, cockpit theft, final fight.
+7 Add Crushy health first; getting seen = guards fight you.
+8 Neon fireball lands mid-story (after the 4th leg); it sensed Spark + 2nd orb after the vault.
+9 Cross Mouth restyle: darker/crystal skin with rainbow cracks, clearly different from The Smile.
+10 Good guy is from Crushy's planet, sent to bring the Spark back; reveals it the night before the final fight.
+11 Workbench comes first (first gun built there).
