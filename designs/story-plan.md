@@ -28,3 +28,7 @@ Blueprint drawing, sneaking/peeking/cover, distractions, breaker power cut, gaun
 
 ## Changes (approved)
 Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter night headlights.
+
+## How the orbs work in the story
+- He doesn't know what the orbs do. They do things on their own that he can't control (shield, lightning, portal, drawing on the wall).
+- Each part of the story he learns to control one more power. By the end he controls the Spark fully, and that's how he beats The Smile.
