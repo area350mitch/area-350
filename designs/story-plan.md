@@ -42,3 +42,19 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - The Smile has a third orb. He has been hunting the second orb without knowing where it is. Mitch finds it first.
 - All three together are the most powerful and dangerous thing in the story.
 - When The Smile is near Mitch's two orbs, they react, and that's how The Smile figures out Mitch has two.
+
+## The Smile's orb (approved additions)
+- His orb is the strongest of the three, which makes him the most dangerous. Dark orb: eats light, fused where his heart would be, he sees through it.
+- The Smile can reach Mitch through the bunker (through the orb link), so the bunker is not fully safe.
+- Orb reactions: flicker and cold gauntlet when he's near; tug of war up close; he learns about the second orb at the vault ("Two? ...You have TWO."); portals misfire near him; shared visions while sleeping in the bunker, both ways.
+- All three together can burn a planet. Ending: all three touch, a vision of home, then the choice; planned ending is the Spark blast destroying the dark orb and The Smile.
+
+## Animations for The Smile reaching into the bunker
+- Bunker lights dim one by one; frost crawls across the walls and the truck's windows.
+- Both orbs flicker out of sync; the gauntlet frosts over.
+- His grin forms out of the dark on the bunker wall, over the Spark's drawing.
+- Black light seeps out of the burned clue on the wall like ink.
+- In a dream: his hand comes through the wall, fingers too long, reaching for the orbs; Crushy wakes up as it touches the gauntlet.
+- After: claw marks left on the wall, and one empty spot on the rack is frozen.
+- His voice comes through the truck's radio in the bunker.
+- The Spark fights back: a burst of light pushes him out and everything goes quiet.
