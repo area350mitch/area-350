@@ -190,3 +190,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - Name options: CIA agent Hollis/Crane/Rourke; good guy Vex/Orrin/Kael; neon villain Prism/Kaleido/Splinter.
 - Darkness meter: fills with orb power use, killing instead of sneaking, being near The Smile, hoarding gold; drops with sleeping in bunker, dog close, helping someone, sparing an enemy; every 25% = next change stage; 100% = orbs take over briefly.
 - Good guy designs G1 (tall white, gold visor) / G2 (old warrior, dented armor, silver arm) / G3 (hooded scout, one round eye). q9 S71-73.
+- PICKED: mothership MS1 The Crown Disc; Smile rebuilt C2 Tall Crown (bigger crown, bone horns, glowing brow shard).
