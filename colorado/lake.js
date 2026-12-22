@@ -15,7 +15,7 @@ function craneFilm() { const f = MNR.f || RDR.f; if (!f) { J.act.crane = 0; retu
 /* ---------- the bunker: the frame points to the frozen lake ---------- */
 { const b0 = baseRoom; baseRoom = () => { const r = b0(), a0 = r.action;
   r.action = () => { const a = J.act || {}; if (!CUT && a.p3 === 3 && !a.p4 && Math.hypot(guy.x-9, guy.z) < 5) return ['Listen to the ship frame', () => { a.p4 = 1; saveJ(); tone([330, 392, 494]); say('The frame hums, and two more legs answer from far away: cold, under ice.'); talk('Under ice? Great. Cold AND wet.', 2); goal('Follow the signal to the frozen lake'); }]; if (!CUT && a.p4 === 3 && Math.hypot(guy.x-9, guy.z) < 5) return ['Look at the ship', () => say(`Legs on the frame: ${Math.min(8, a.legs || 0)} of 8. The rest are still out there.`)]; return a0.call(r); };
-  const s0 = r.start; r.start = () => { s0.call(r); if (J.act?.p4 === 2) { J.act.p4 = 3; J.act.legs = Math.max(J.act.legs || 0, 4); saveJ(); setTimeout(() => { say('Legs three and four click onto the frame. Half a ship now.'); talk('Four of eight. Halfway home.', 2); goal('Next: the hangar, legs 5 and 6 (coming soon)'); tone([523, 659, 784, 1047]); }, 900); } };
+  const s0 = r.start; r.start = () => { s0.call(r); if (J.act?.p4 === 2) { J.act.p4 = 3; J.act.legs = Math.max(J.act.legs || 0, 4); saveJ(); setTimeout(() => { say('Legs three and four click onto the frame. Half a ship now.'); talk('Four of eight. Halfway home.', 2); goal('Listen to the ship frame again'); tone([523, 659, 784, 1047]); }, 900); } };
   return r; }; }
 /* ---------- the lake on the map: a real lake if one is near, else a cold pond in the hills ---------- */
 const LKR = { f: null, find: 0 };
