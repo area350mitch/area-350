@@ -32,3 +32,13 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 ## How the orbs work in the story
 - He doesn't know what the orbs do. They do things on their own that he can't control (shield, lightning, portal, drawing on the wall).
 - Each part of the story he learns to control one more power. By the end he controls the Spark fully, and that's how he beats The Smile.
+
+## Approved 2026-12-21: more orb and story ideas
+- Spark pulls toward danger; flares with fear and blows out lights; touching ship parts shows memories of his home planet; the two orbs hum and sync, later open portals on command; Spark quietly protects the truck (seen glowing under the hood); animals follow the truck at night.
+- One power learned per part: P2 second orb powers things (guns); P3 shield on purpose; P4 open a portal himself; P5 arm blast that drains him; final: masters the arm blast and beats The Smile.
+- Camper becomes a real character (notes at camps, later helps hide him). SWAT commander who keeps returning (scarred, human, not purely evil). The Smile escalates: screens, ship, hand through a portal, in person near the end. Bunker fills up as the story goes (rack, ship parts, half-built ship). Real storms make the orbs act up.
+
+## Three orbs
+- The Smile has a third orb. He has been hunting the second orb without knowing where it is. Mitch finds it first.
+- All three together are the most powerful and dangerous thing in the story.
+- When The Smile is near Mitch's two orbs, they react, and that's how The Smile figures out Mitch has two.
