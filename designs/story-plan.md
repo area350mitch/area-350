@@ -189,3 +189,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - Smile rebuilt: C1 (seams + shard crown) / C2 (tall crown, horns, brow shard). Mothership: MS1 Crown Disc / MS2 The Grin / MS3 Mother Spider. (mk/queen/qc.cpp S7-8, mk/ms/ms.cpp S1-3)
 - Name options: CIA agent Hollis/Crane/Rourke; good guy Vex/Orrin/Kael; neon villain Prism/Kaleido/Splinter.
 - Darkness meter: fills with orb power use, killing instead of sneaking, being near The Smile, hoarding gold; drops with sleeping in bunker, dog close, helping someone, sparing an enemy; every 25% = next change stage; 100% = orbs take over briefly.
+- Good guy designs G1 (tall white, gold visor) / G2 (old warrior, dented armor, silver arm) / G3 (hooded scout, one round eye). q9 S71-73.
