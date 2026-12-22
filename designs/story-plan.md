@@ -170,3 +170,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - When the mothership beam lifts the ship, the orbs FIGHT it (flare, push back against the beam) before cut to black.
 - ENDING SEQUENCE (user): beam lifts the ship -> the 2 orbs shoot at the mothership, take ALL Crushy's power, the blast destroys everything AND the orbs themselves -> ship crash lands back on Earth -> Crushy is back to ground zero: no power, no guns, nothing. That's the start of the second story (bigger villain).
 - CHANGE (user): the mothership takes NO real damage from the orbs' blast (that's how powerful it is). The blast/backlash destroys the orbs. Ship crashes back to Earth, Crushy has nothing.
+- CHANGE (user): when the ship crash lands back on Earth it is COMPLETELY destroyed, no fixing it.
