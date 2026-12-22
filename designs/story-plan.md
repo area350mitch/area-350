@@ -118,3 +118,4 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - Animations: idle (stretch, look at Spark, tap gauntlet), sleep in bunker + wake yawn, climb into truck, hit reaction + fall, victory hold-up after each leg, ship skeleton grows in bunker, CIA car follows with headlights off.
 - Changes: bunker = hub (missions start/end there), main missions at night, show The Smile less so each appearance hits harder.
 - Arc Pistol W2: orb sits on TOP of the gun (per W2 design).
+- CHANGE (user): legs do NOT power up the orb. GOLD does. Crushy figures out the Spark feeds on gold (first hint in the old gold mine, Part 3). Gold collecting = side missions (jewelry store/pawn shop, gold mine nuggets, panning a creek, a bank vault later). More gold = new Spark powers.
