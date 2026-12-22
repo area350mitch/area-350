@@ -4,7 +4,7 @@
 - The Spark: main orb, lives in the gauntlet. In the chase it fires lightning by itself once; he can't repeat it.
 - Second orb: found in the vault next to his ship part. He takes both. The second orb powers his guns (gun slot).
 - Later he learns to shoot the Spark from his arm on purpose. Strongest weapon in the game.
-- ENDING IDEA (save for the end): the Spark arm blast is how he kills the villain, The Smile.
+- ENDING IDEA (only an idea, Mitch decides later): the Spark arm blast is how he kills the villain, The Smile.
 
 ## Villain
 - V6 "The Smile": pilot of the Kraken ship. No eyes, too-wide grin, needle teeth. Shows up on calls; at the road block; "Found you" in the getaway.
@@ -47,7 +47,7 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - His orb is the strongest of the three, which makes him the most dangerous. Dark orb: eats light, fused where his heart would be, he sees through it.
 - The Smile can reach Mitch through the bunker (through the orb link), so the bunker is not fully safe.
 - Orb reactions: flicker and cold gauntlet when he's near; tug of war up close; he learns about the second orb at the vault ("Two? ...You have TWO."); portals misfire near him; shared visions while sleeping in the bunker, both ways.
-- All three together can burn a planet. Ending: all three touch, a vision of home, then the choice; planned ending is the Spark blast destroying the dark orb and The Smile.
+- All three together can burn a planet. ENDING NOT DECIDED: Mitch will pick later. Options so far: Spark blast destroys the dark orb and The Smile; keep all three; both playable as a choice.
 
 ## Animations for The Smile reaching into the bunker
 - Bunker lights dim one by one; frost crawls across the walls and the truck's windows.
