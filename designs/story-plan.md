@@ -151,3 +151,15 @@ Extras: Cross Mouth (neon villain) crashes the fight (3-way); ship falls back to
 9 Cross Mouth restyle: darker/crystal skin with rainbow cracks, clearly different from The Smile.
 10 Good guy is from Crushy's planet, sent to bring the Spark back; reveals it the night before the final fight.
 11 Workbench comes first (first gun built there).
+### Creative story ideas (approved: all except #4, 2026-12-22)
+1 Spark memory: gold shows flashes; orbs were the heart of a living star, The Smile broke it into three.
+2 Crushy learns Earth wrong: names/talks to the truck, sneaks past a scarecrow (funny beats).
+3 The Smile was once like Crushy; the dark orb fused and ate his face, leaving the grin; the Spark could do that to Crushy too.
+(4 truck's past / owner photos: NOT used)
+5 CIA agent's secret: was at another crash 20 years ago, nobody believed him; switches sides when he sees The Smile.
+6 Message from home: legs pick up a faint signal from Crushy's planet, someone is waiting.
+7 The dog sees The Smile's invisible creatures first.
+8 Final moment: Spark needs one more gold; Crushy gives up something he kept (gold watch).
+9 Good guy hurt saving you at the hangar, slowly fading; end: Spark can save him OR finish The Smile (possible ending choice).
+Animations (approved, minus #4's photo/drawing scene): gold memory ripple (star cracking into 3), dashboard pat + scarecrow sneak, Smile's past vision (creepiest scene), CIA desk old photo vs footprint photo, ship skeleton hologram of home planet, dog growls at empty corner then creature appears + sleeps on Crushy's feet, gold watch melts into the Spark, good guy's glow flickers more each scene.
+Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile's grin glitches/stutters on screens; truck headlights flicker when The Smile is near.
