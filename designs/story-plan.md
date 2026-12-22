@@ -173,3 +173,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - CHANGE (user): when the ship crash lands back on Earth it is COMPLETELY destroyed, no fixing it.
 - DECIDED (user): The Smile kills Cross Mouth in the final fight (dark orb eats his rainbow light, he crumbles to a grey husk) and The Smile becomes STRONGER (glows with stolen rainbow cracks) for the last phase.
 - Last tiny-hope shot: user likes the idea but wants something different; options offered (dog, truck lights, Crushy's eyes, good guy seed, mothership light) were a "no" so far. Still open.
+- TWIST (user): The Smile SURVIVES somehow and is the villain on the mothership, looking totally different. (Replaces "bigger unknown villain" for the cliffhanger voice.) How he survives: TBD (options offered: dark orb pulled his remains up to the mothership and rebuilt him; he was never fully there, a body he wore; the mothership caught his last spark).
