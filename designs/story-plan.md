@@ -119,3 +119,11 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - Changes: bunker = hub (missions start/end there), main missions at night, show The Smile less so each appearance hits harder.
 - Arc Pistol W2: orb sits on TOP of the gun (per W2 design).
 - CHANGE (user): legs do NOT power up the orb. GOLD does. Crushy figures out the Spark feeds on gold (first hint in the old gold mine, Part 3). Gold collecting = side missions (jewelry store/pawn shop, gold mine nuggets, panning a creek, a bank vault later). More gold = new Spark powers.
+- Gold extras: gold meter on Spark (full = new power scene); gold makes you glow to Smile's creatures (stash in bunker); gold-eating creature in mine; melt gold at workbench for gun upgrades (gold Arc Pistol); camper guy's gold watch choice (one run-in); gold repairs legs in bunker skeleton (glow when fixed).
+### To finish the story + game (roadmap, offered 2026-12-22)
+- Title screen + intro recap; save slots/continue; settings (sound, controls); pause menu.
+- Chapter list in bunker mission log; story recap "Previously…" when you come back.
+- Difficulty ramp + checkpoints inside missions; retry from checkpoint.
+- Final act: all 8 legs on skeleton -> cockpit signal -> Smile steals cockpit -> chase -> fight in Smile's ship as it lifts off -> ending (user decides) -> credits.
+- Post-game: free roam with all powers, secret 4th room, collectible gold totals, replay missions for 3 stars.
+- Polish: music, voice lines, loading tips, phone performance pass, bug sweep.
