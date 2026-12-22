@@ -181,3 +181,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - Stages: starts T1 Fractured; darkness meter pushes toward T3 Turning Bad (grin like Smile) or T4 Mastered (silver, halo, light wings); T2 Twin Core in between.
 - Animations: the change (knees, cracks spread, scream, light from visor), arm fires on its own and he grabs it, puddle reflection grins back, grin stretches/lines turn purple step by step, wings unfold + halo ring when mastered. Make T3 creepier (longer arms, hunch, claws).
 - CHANGE (user): NO 'mastered' wings/halo look (T4 dropped). The changed Crushy should be CREEPY looking (Smile-like). Round 2 designs U1-U4 (q9 S51-54).
+- (user) With 2 orbs inside him, Crushy is now the STRONGEST being (stronger than rebuilt Smile with only shards). The danger is control, not power.
