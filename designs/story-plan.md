@@ -58,3 +58,4 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - After: claw marks left on the wall, and one empty spot on the rack is frozen.
 - His voice comes through the truck's radio in the bunker.
 - The Spark fights back: a burst of light pushes him out and everything goes quiet.
+- (Approved) The Smile's orb is the opposite of the Spark: a dead star's dark core, black light with a cold purple edge, eats light; it's why his ship can go invisible and his grin glows. It's fused to him, so he can't let go of it. That's his weakness.
