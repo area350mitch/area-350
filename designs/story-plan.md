@@ -195,3 +195,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - DECIDED (user): the GOOD GUY is BIGFOOT. The neon villain's name is CROSS MOUTH.
 - Proposed fit: Bigfoot is secretly from Crushy's world (or another stranded alien) who crashed in the Colorado forests long ago and has hidden ever since (that's why people only ever see blurry Bigfoot). Replaces the "streak in the sky" drop: instead, giant footprints and glimpses in the woods during early missions; at the hangar trap he smashes through and saves Crushy.
 - APPROVED: darkness meter rules (#4) as written above.
+- Bigfoot designs B1 classic / B2 alien hints (glowing eyes, light veins) / B3 old fighter (scars, burn patch, alien wrist band). q9 S81-83.
