@@ -61,5 +61,5 @@ with sync_playwright() as p:
         for q in pts: walkto(q[0],q[1],9,"inp.run=1")
         ev("RDR.alarm=0;J.act.rd=5;enterRealm(baseRoom());Object.assign(guy,{x:18,z:1.6,yaw:Math.PI/2});S.look=Math.PI/2");run(1.5)
         walkto(RACK.x-2.2 if False else 22.5,3.6,6) if False else None
-        ev("Object.assign(guy,{x:21.5,z:3.2})");run(1);print(act());doact();run(4)
+        ev("Object.assign(guy,{x:RACK.x-3.2,z:RACK.z+3.4,yaw:0});S.look=0");run(1);print(act());doact();run(4)
     print(seg,'frames',n[0]);b.close()
