@@ -185,3 +185,7 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - Change stages designed (q9 S61-64, M1 face family): Stage 1 helmet cracking with purple cracks, orb eye glowing through; Stage 2 helmet breaks away on one side, short vertical grin starts, purple cracks on armor; Stage 3 helmet gone, pale skull, both orb eyes (cyan + purple), long vertical grin, armor lines purple; Stage 4 longer skull, huge vertical grin of teeth, bone spikes from shoulders, purple everywhere.
 ### BUILD ORDER (user: "start, save everything, add everything", 2026-12-22)
 - Now building Part 3 piece 1: Crushy health + checkpoints, the leg signal, the old gold mine on the map, mine interior (tunnels, rails, carts, darkness), crawlers, gold (Spark feeds on it), legs 1-2, bring home, legs on the ship skeleton in the bunker.
+### Designs round (2026-12-22): crown, mothership, names, darkness rules
+- Smile rebuilt: C1 (seams + shard crown) / C2 (tall crown, horns, brow shard). Mothership: MS1 Crown Disc / MS2 The Grin / MS3 Mother Spider. (mk/queen/qc.cpp S7-8, mk/ms/ms.cpp S1-3)
+- Name options: CIA agent Hollis/Crane/Rourke; good guy Vex/Orrin/Kael; neon villain Prism/Kaleido/Splinter.
+- Darkness meter: fills with orb power use, killing instead of sneaking, being near The Smile, hoarding gold; drops with sleeping in bunker, dog close, helping someone, sparing an enemy; every 25% = next change stage; 100% = orbs take over briefly.
