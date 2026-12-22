@@ -96,3 +96,11 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - One night a huge multicolored neon fireball crash lands. Another villain, after the orbs: now that the orbs are together, the whole universe can detect them.
 - Suggestions offered: a long fuse (signals growing each orb found: radio static, animals running, the Spark pulsing toward the sky); the newcomer is a rival hunter, not Smile's ally (could fight Smile, three-way chase); crash site as a heist/explore level (melted glass crater, strange parts); maybe it wants the orbs to destroy them, not use them (a twist; maybe uneasy ally later).
 - PICKED (2026-12-22): neon fireball villain = A1 "Cross Mouth" (Smile-like pale alien skull, face splits open in a cross lined with needle teeth, rainbow neon light inside). Render: mk/queen/q7.cpp S=21. Name TBD.
+### Ship + hunt structure (user, 2026-12-22)
+- The ship is 8 LEGS + the COCKPIT (spider-like). Hunt: find all 8 legs, cockpit LAST (Smile steals it; getting it back = ending). Vault ship piece = broken chunk of a leg, points to the rest.
+- Next part after the bunker/Arc Pistol: Part 3 "The Signal": first 2 legs in the old gold mine.
+- Later legs ~2 per mission: frozen lake, military hangar (B2), junkyard/train wreck.
+- Crushy does NOT know the 2nd orb will go into the gun: it jumps into the grip by itself, he's surprised.
+- The Smile sends creatures at every leg, scarier each time: mine = crawlers (pale, climb walls/ceiling, glowing mouths); frozen lake = thing under the ice that follows footsteps; hangar = Smile's alien soldiers vs SWAT, Crushy in the middle; train wreck = boss made of pieces of things Smile took; cockpit = The Smile himself. Each leg makes guns + Spark stronger.
+- CIA agent following/hunting Crushy (the "SWAT commander" idea becomes a CIA agent): finds the 3-toed footprint, tracks him personally.
+- Bunker part extras: Spark jealous zaps bench; shooting range in bunker hallway (cans, tires, cardboard SWAT) with score; control improves after 10 hits, charged shot; night-vision scope green with heat outlines; Smile whispers "Cute toy" in static. Animations: build close-ups, orb floats & sinks into grip, first shot knockback, over-shoulder aim, kick/flash/hit markers, thumb battery reload, holster on hip, Smile fades into TV static.
