@@ -183,3 +183,5 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - CHANGE (user): NO 'mastered' wings/halo look (T4 dropped). The changed Crushy should be CREEPY looking (Smile-like). Round 2 designs U1-U4 (q9 S51-54).
 - (user) With 2 orbs inside him, Crushy is now the STRONGEST being (stronger than rebuilt Smile with only shards). The danger is control, not power.
 - Change stages designed (q9 S61-64, M1 face family): Stage 1 helmet cracking with purple cracks, orb eye glowing through; Stage 2 helmet breaks away on one side, short vertical grin starts, purple cracks on armor; Stage 3 helmet gone, pale skull, both orb eyes (cyan + purple), long vertical grin, armor lines purple; Stage 4 longer skull, huge vertical grin of teeth, bone spikes from shoulders, purple everywhere.
+### BUILD ORDER (user: "start, save everything, add everything", 2026-12-22)
+- Now building Part 3 piece 1: Crushy health + checkpoints, the leg signal, the old gold mine on the map, mine interior (tunnels, rails, carts, darkness), crawlers, gold (Spark feeds on it), legs 1-2, bring home, legs on the ship skeleton in the bunker.
