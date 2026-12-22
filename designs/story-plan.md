@@ -90,3 +90,5 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - Secret 4th room in Evidence Bunker, opens only with Arc Pistol (reason to return)
 ### User idea (story)
 - The Smile catches on that Crushy is tracking his ship parts and STEALS the big main cockpit piece. Crushy has to get it back at the end somehow.
+### Shooting (user ask 2026-12-22)
+- Shooting should feel like Fortnite: over-the-shoulder aim, crosshair, scope view (zoom in through the night-vision scope), hit markers, recoil, reload; polish all of it.
