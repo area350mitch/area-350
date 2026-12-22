@@ -53,14 +53,14 @@ const gUI = (() => { const st = document.createElement('style'); st.textContent 
 function gReload() { if (GN.rel > 0 || GN.ammo === GN.max || GN.down > 0) return; GN.rel = 1.1; zap(900, 300, .12, .06, 'square'); setTimeout(() => zap(300, 1200, .2, .07, 'sine'), 650); }
 function gFire(ch) { if (!GN.drawn || GN.rel > 0 || GN.cool > 0 || GN.down > 0 || CUT) return; if (GN.ammo <= 0) { zap(120, 100, .08, .05, 'square'); say('Empty. Reload.'); return; }
   GN.ammo--; GN.cool = .28; GN.shots++; const first = !J.act.gFirst, k = first ? 1.4 : (1-GN.ctrl()*.75)*(ch ? 1.4 : 1); GN.kick = Math.min(1.2, GN.kick+.55*k);
-  const d = GN.dir(); S.tilt -= .05*k; const _d = 0, e = [guy.x, guy.y+1.68, guy.z]; let best = null, bd = 60; for (const t of GN.tg || []) { if (t.dead) continue; const o = V.sub([t.x, t.y, t.z], e), s = V.dot(o, d); if (s < 0) continue; const m = V.len(V.sub(o, V.mul(d, s))); if (m < t.r*(ch ? 1.6 : 1)+(GN.zoom ? .02 : .06) && s < bd) { bd = s; best = t; } }
-  let end = V.add(e, V.mul(d, bd)); if (!best) { for (let s = 1; s < 60; s += .5) { const q = V.add(e, V.mul(d, s)); if (Math.abs(q[0]) > 24.4 || Math.abs(q[2]) > 12.8 || q[1] < 0 || q[1] > 10) { end = q; break; } if (q[0] < -20.4 && q[2] > 3.4 && q[2] < 9.6 && q[1] < 3) { end = q; break; } } }
+  const d = GN.dir(); S.tilt -= .05*k; const _d = 0, e = [guy.x, guy.y+1.68, guy.z]; let best = null, bd = 60; for (const t of (R_?.targets ? R_.targets() : GN.tg) || []) { if (t.dead) continue; const o = V.sub([t.x, t.y, t.z], e), s = V.dot(o, d); if (s < 0) continue; const m = V.len(V.sub(o, V.mul(d, s))); if (m < t.r*(ch ? 1.6 : 1)+(GN.zoom ? .02 : .06) && s < bd) { bd = s; best = t; } }
+  let end = V.add(e, V.mul(d, bd)); if (!best) { for (let s = 1; s < 60; s += .5) { const q = V.add(e, V.mul(d, s)); if (R_?.targets) { if (R_.solid(q[0], q[2], .05) || q[1] < 0 || q[1] > (R_.top || 10)) { end = q; break; } continue; } if (Math.abs(q[0]) > 24.4 || Math.abs(q[2]) > 12.8 || q[1] < 0 || q[1] > 10) { end = q; break; } if (q[0] < -20.4 && q[2] > 3.4 && q[2] < 9.6 && q[1] < 3) { end = q; break; } } }
   const H = handG(), mz = H ? M.pt(H, [.36, .01, 0]) : V.add(e, [0, -.25, 0]); const mzA = V.add(mz, [cx(), 0, cz()]);
   GN.fx.push({ a: mzA, b: end, t: 0, big: first || ch }); zap(first ? 60 : ch ? 90 : 220, first ? 1400 : 900, first ? .8 : .25, first ? .22 : .1, 'sawtooth'); noiseHit(2500, 1.5, first ? .3 : .12, first ? 1 : .25);
-  if (best) { best.n -= ch ? 3 : 1; GN.mk = .3; zap(1300, 1700, .06, .06, 'square'); if (best.n <= 0) { best.dead = 1; best.vy = 2+Math.random()*2; best.vx = d[0]*4; best.vz = d[2]*4; best.spin = 0; GN.hits++; J.act.gHits = (J.act.gHits || 0)+1; for (let i = 0; i < 10; i++) puff(best.x, best.y, best.z, [.8, .5, 1], .7, .08, .7, (Math.random()-.5)*4, Math.random()*3, (Math.random()-.5)*4, 1); } }
+  if (best && best.hit) { GN.mk = .3; zap(1300, 1700, .06, .06, 'square'); best.hit(ch, d); } else if (best) { best.n -= ch ? 3 : 1; GN.mk = .3; zap(1300, 1700, .06, .06, 'square'); if (best.n <= 0) { best.dead = 1; best.vy = 2+Math.random()*2; best.vx = d[0]*4; best.vz = d[2]*4; best.spin = 0; GN.hits++; J.act.gHits = (J.act.gHits || 0)+1; for (let i = 0; i < 10; i++) puff(best.x, best.y, best.z, [.8, .5, 1], .7, .08, .7, (Math.random()-.5)*4, Math.random()*3, (Math.random()-.5)*4, 1); } }
   if (first) { J.act.gFirst = 1; saveJ(); GN.down = 2.6; GN.aimOn = false; GN.zoom = 0; GN.push = [-d[0]*5, -d[2]*5]; navigator.vibrate?.([120, 60, 240]); setTimeout(() => { say1('Crushy: WHOA!'); }, 50); setTimeout(() => { say('Crushy: Okay… way too strong. Easy this time.'); talk('Okay. Way too strong. Easy this time.', 2); }, 2700); }
   if (GN.ammo === 0) setTimeout(gReload, 350); saveJ(); }
-function gnTick(dt) { const r = R_, on = !!(r?.base && J.act?.gun && S.foot && !CUT); GN.drawn = on ? 1 : 0;
+function gnTick(dt) { const r = R_, on = !!((r?.base || r?.gun) && J.act?.gun && S.foot && !CUT); GN.drawn = on ? 1 : 0;
   gUI.u.hidden = !on; gUI.x.hidden = !on || GN.aim < .5 || !!GN.zoom; gUI.s.hidden = !on || !GN.zoom || GN.aim < .9; gUI.c.hidden = !on || GN.hold < .15;
   if (!on) { GN.aim = 0; GN.aimOn = false; GN.zoom = 0; if (POSE.k) POSE.k = null; return; }
   GN.aim += ((GN.aimOn || GN.hold >= 0 ? 1 : 0)-GN.aim)*Math.min(1, dt*9); GN.kick *= Math.exp(-dt*7); GN.cool -= dt; GN.mk -= dt; if (GN.hold >= 0) GN.hold += dt; $('chg').firstChild.style.width = clampN(GN.hold/.6, 0, 1)*100+'%';
@@ -70,8 +70,13 @@ function gnTick(dt) { const r = R_, on = !!(r?.base && J.act?.gun && S.foot && !
   else if (GN.aim > .3) { POSE.k = 'flash'; POSE.u = 0; guy.yaw = S.look; if (guy.v > 1.6) guy.v = 1.6; } else POSE.k = null;
   for (const f of GN.fx) f.t += dt; GN.fx = GN.fx.filter(f => f.t < (f.big ? .35 : .16));
   for (const t of GN.tg || []) if (t.dead && t.vy !== undefined) { t.x += t.vx*dt; t.z += t.vz*dt; t.y = Math.max(t.k === 'tire' ? .4 : .1, t.y+t.vy*dt); t.vy -= 9*dt; t.vx *= .97; t.vz *= .97; t.spin += dt*8; }
-  rangeTick(dt); }
+  if (r?.base) rangeTick(dt); }
 HOOK.tick.push(dt => { if (!R_) gnTick(dt); });
+function gDraw() { if (GN.drawn && !CUT) { const H = handG(); if (H) { gfx.set({ uM: M.mul(H, M.mul(M.move(.06, -.02, 0), M.rotZ(-.15))), uGloss: .6 }); gfx.draw(gunM.g); gfx.set({ uEmit: 2.2, uTint: [.35, .85, 1], uTintK: 1 }); gfx.draw(gunM.l); gfx.set({ uEmit: 0, uTintK: 0 }); } } }
+function gGlass(c) {
+    if (GN.drawn && !CUT) { const H = handG(); if (H) { const o = V.add(M.pt(H, [.06+(-.04)*1, .04, 0]), [cx(), 0, cz()]); glowAt(c, o[0], o[1], o[2], .07, [1, .8, 1], .9); glowAt(c, o[0], o[1], o[2], .2, [.75, .3, 1], .5); } }
+    for (const f of GN.fx) { const L = V.len(V.sub(f.b, f.a)), n = Math.max(4, Math.ceil(L/.35)), w = f.big ? .3 : .13, al = 1-f.t/(f.big ? .35 : .16); let pp = f.a; for (let i = 1; i <= n; i++) { const q = V.add(V.mix(f.a, f.b, i/n), i < n ? [(Math.random()-.5)*w*.8, (Math.random()-.5)*w*.8, (Math.random()-.5)*w*.8] : [0, 0, 0]); for (let j = 0; j < 2; j++) { const m = V.mix(pp, q, j/2); glowAt(c, m[0], m[1], m[2], w, [.75, .45, 1], al); glowAt(c, m[0], m[1], m[2], w*.35, [1, 1, 1], al); } pp = q; } glowAt(c, f.a[0], f.a[1], f.a[2], f.big ? 1 : .4, [.9, .6, 1], al); glowAt(c, f.b[0], f.b[1], f.b[2], f.big ? 1.6 : .6, [.8, .5, 1], al*.8); }
+}
 /* the range */
 let RNG = null;
 function rangeTick(dt) { const a = J.act; if (!a.gun || a.rngDone) return; if (!RNG) { RNG = { t: 0, on: 0 }; GN.tg = TGT(); }
@@ -115,14 +120,13 @@ function staticFilm() { if (CUT) return; const sn = {};
     if (bf > 0) { const has = k => (J.parts || []).includes(k); gfx.set({ uM: M.mul(M.move(B[0]+.1, B[1]+.15, B[2]), scaleM(2.2)), uGloss: .6 }); gfx.draw(gunM.g); if (bf > 13.5) { gfx.set({ uEmit: 2.4, uTint: [.35, .85, 1], uTintK: 1 }); gfx.draw(gunM.l); gfx.set({ uEmit: 0, uTintK: 0 }); }
       const bar = bf < 2.4 ? 0 : clampN((bf-2.4)/.8, 0, 1); if (has('barrel') || 1) { gfx.set({ uM: M.mul(M.move(B[0]+.9-bar*.25, B[1]+.08+(1-bar)*.15, B[2]+.3*(1-bar)), M.rotY(.3*(1-bar))), uGloss: .6 }); gfx.draw(partM[has('barrel') ? 'barrel' : 'battery']); }
       if (has('scope')) { const s = clampN((bf-4.6)/.5, 0, 1); gfx.set({ uM: M.move(B[0]-.6+s*.6, B[1]+.22+(1-s)*.1, B[2]+.25*(1-s)), uGloss: .6 }); gfx.draw(partM.scope); } }
-    if (GN.drawn && !CUT) { const H = handG(); if (H) { gfx.set({ uM: M.mul(H, M.mul(M.move(.06, -.02, 0), M.rotZ(-.15))), uGloss: .6 }); gfx.draw(gunM.g); gfx.set({ uEmit: 2.2, uTint: [.35, .85, 1], uTintK: 1 }); gfx.draw(gunM.l); gfx.set({ uEmit: 0, uTintK: 0 }); } } };
+    gDraw(); };
   r.glass = (t, c) => { g0.call(r, t, c); const bf = BNF.k;
     if (bf > 0) { const B = [BENCH.x+.1, 1.18, BENCH.z], o = OXY(), hd = [guy.x, 2.25, guy.z], G0 = [B[0]-.06*2.2, B[1]+.13, B[2]]; let q; if (bf < 8.8) q = o; else if (bf < 9.9) { const k = ease((bf-8.8)/1.1); q = V.add(V.mix(o, V.add(hd, [.7, 0, 0]), k), [0, Math.sin(k*3.14)*1.4, 0]); } else if (bf < 10.6) { const a = (bf-9.9)/.7*6.283; q = [hd[0]+Math.cos(a)*.7, hd[1]+.1*Math.sin(a*2), hd[2]+Math.sin(a)*.7]; } else { const k = ease(clampN((bf-10.6)/.4, 0, 1)); q = V.mix(V.add(hd, [.7, 0, 0]), G0, k); } const p = q;
       glowAt(c, q[0], q[1], q[2], .18, [1, .8, 1], .95); glowAt(c, q[0], q[1], q[2], .5, [.75, .3, 1], .7); if (bf > 8.8 && bf < 11) for (let i = 1; i < 8; i++) { const w = V.mix(hd, q, 1-i*.02); glowAt(c, w[0], w[1], w[2], .25-i*.02, [.75, .3, 1], .25); }
       if (bf > 6.4 && bf < 7.6) { const a = [guy.x+.3, 1.3, guy.z-.3]; let pp = a; for (let i = 1; i <= 8; i++) { const qq = V.add(V.mix(a, [B[0], 1.05, B[2]+.2], i/8), i < 8 ? [(Math.random()-.5)*.2, (Math.random()-.5)*.2, (Math.random()-.5)*.2] : [0, 0, 0]); glowAt(c, qq[0], qq[1], qq[2], .1, [.5, .9, 1], .95); pp = qq; } }
       if (bf > 10.9 && bf < 12) glowAt(c, B[0], B[1], B[2], 3*(12-bf), [.8, .4, 1], .5); }
-    if (GN.drawn && !CUT) { const H = handG(); if (H) { const o = V.add(M.pt(H, [.06+(-.04)*1, .04, 0]), [cx(), 0, cz()]); glowAt(c, o[0], o[1], o[2], .07, [1, .8, 1], .9); glowAt(c, o[0], o[1], o[2], .2, [.75, .3, 1], .5); } }
-    for (const f of GN.fx) { const L = V.len(V.sub(f.b, f.a)), n = Math.max(4, Math.ceil(L/.35)), w = f.big ? .3 : .13, al = 1-f.t/(f.big ? .35 : .16); let pp = f.a; for (let i = 1; i <= n; i++) { const q = V.add(V.mix(f.a, f.b, i/n), i < n ? [(Math.random()-.5)*w*.8, (Math.random()-.5)*w*.8, (Math.random()-.5)*w*.8] : [0, 0, 0]); for (let j = 0; j < 2; j++) { const m = V.mix(pp, q, j/2); glowAt(c, m[0], m[1], m[2], w, [.75, .45, 1], al); glowAt(c, m[0], m[1], m[2], w*.35, [1, 1, 1], al); } pp = q; } glowAt(c, f.a[0], f.a[1], f.a[2], f.big ? 1 : .4, [.9, .6, 1], al); glowAt(c, f.b[0], f.b[1], f.b[2], f.big ? 1.6 : .6, [.8, .5, 1], al*.8); }
+    gGlass(c);
     if (J.act?.gun && !J.act.rngDone && !CUT) glowAt(c, LANE.x, .05, LANE.z, 1.1, [1, .3, .25], .3+.1*Math.sin(t*4));
     if (!J.act?.gun && J.act?.rd >= 6 && (J.parts || []).length) glowAt(c, BENCH.x, 1.3, BENCH.z, 1.2, [1, .8, .4], .18+.06*Math.sin(t*3)); };
   return r; }; }
