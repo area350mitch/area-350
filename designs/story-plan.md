@@ -168,3 +168,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - A HUGE mothership covers the sky over Earth and takes control of his ship (tractor/control), so it stops flying.
 - A whole new story opens with a BIGGER villain (Part 2 of the saga / sequel). Villain + mothership designs TBD.
 - When the mothership beam lifts the ship, the orbs FIGHT it (flare, push back against the beam) before cut to black.
+- ENDING SEQUENCE (user): beam lifts the ship -> the 2 orbs shoot at the mothership, take ALL Crushy's power, the blast destroys everything AND the orbs themselves -> ship crash lands back on Earth -> Crushy is back to ground zero: no power, no guns, nothing. That's the start of the second story (bigger villain).
