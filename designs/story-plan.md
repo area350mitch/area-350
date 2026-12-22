@@ -194,3 +194,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - NAME: the CIA agent = Agent Crane.
 - DECIDED (user): the GOOD GUY is BIGFOOT. The neon villain's name is CROSS MOUTH.
 - Proposed fit: Bigfoot is secretly from Crushy's world (or another stranded alien) who crashed in the Colorado forests long ago and has hidden ever since (that's why people only ever see blurry Bigfoot). Replaces the "streak in the sky" drop: instead, giant footprints and glimpses in the woods during early missions; at the hangar trap he smashes through and saves Crushy.
+- APPROVED: darkness meter rules (#4) as written above.
