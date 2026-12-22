@@ -92,3 +92,6 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - The Smile catches on that Crushy is tracking his ship parts and STEALS the big main cockpit piece. Crushy has to get it back at the end somehow.
 ### Shooting (user ask 2026-12-22)
 - Shooting should feel like Fortnite: over-the-shoulder aim, crosshair, scope view (zoom in through the night-vision scope), hit markers, recoil, reload; polish all of it.
+### User idea (later, not yet): the second villain
+- One night a huge multicolored neon fireball crash lands. Another villain, after the orbs: now that the orbs are together, the whole universe can detect them.
+- Suggestions offered: a long fuse (signals growing each orb found: radio static, animals running, the Spark pulsing toward the sky); the newcomer is a rival hunter, not Smile's ally (could fight Smile, three-way chase); crash site as a heist/explore level (melted glass crater, strange parts); maybe it wants the orbs to destroy them, not use them (a twist; maybe uneasy ally later).
