@@ -59,3 +59,34 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 - His voice comes through the truck's radio in the bunker.
 - The Spark fights back: a burst of light pushes him out and everything goes quiet.
 - (Approved) The Smile's orb is the opposite of the Spark: a dead star's dark core, black light with a cold purple edge, eats light; it's why his ship can go invisible and his grin glows. It's fused to him, so he can't let go of it. That's his weakness.
+
+## Added 2026-12-22 (approved: "add everything")
+### Built (live): Part 2 piece 1 + 2
+- Evidence Bunker scouting, plan hologram; break-in: duct D1 (fan zap), power cut 2-min timer, gauntlet plug door R2, vault V1+V3 (orb tube, ship piece under sheet, 4 parts), The Smile "Two? ...You have TWO.", alarm getaway, home with 2nd orb.
+### Next to build
+- W2 Arc Pistol (chosen) at a bunker workbench from stolen parts, powered by 2nd orb, hangs on rack. First shot too strong, knocks Crushy down; learning control.
+### Animations to add
+- Real hands-and-knees duct crawl, headlamp swing, dust in light
+- Fan zap: lightning crawls up whole arm, lifts him; hand shakes after
+- Gauntlet unfolds to hand shape before plug; arm jerks on surge, grabs wrist
+- Door: frost from seam, spokes retract one by one with clanks, rolls like a coin
+- 2nd orb cracks tube, both orbs circle arm, visor glows purple, twitch when Smile speaks
+- Getaway: dive out of vent, spotlights sweep grass
+- Workbench close-ups: barrel bolt, scope click, battery snap, orb into grip, gun lights purple
+### Design changes
+- Duct darker/dirtier (rust, dents, cobwebs); "EVIDENCE 7" stencil + warning signs on round door; vault frost floor cracks + breath fog; orb scene camera pulled back; brighter guard flashlight beams in fog
+### Story additions
+- Night after heist: bunker lights flicker purple, Smile grin in screen static (watching, can't get in)
+- Truck radio news: "Break-in at government site, suspect unknown, possible animal"
+- SWAT commander gets a name, finds 3-toed footprint at vent, hunts Crushy personally (second enemy)
+- Strange alien part in vault that fits nothing yet (pays off later)
+### More features
+- Heist rating 1-3 stars (seen?, time left, parts)
+- Night-vision goggles from the scope (see guards through bushes)
+- Bunker grows each heist: workbench, map wall with red string, shelves fill
+- Spark mood colors warn of danger
+- Guard dog at a later heist (smell, stay downwind)
+- Night rain/snow: hides footsteps, flashlight beams brighter
+- Secret 4th room in Evidence Bunker, opens only with Arc Pistol (reason to return)
+### User idea (story)
+- The Smile catches on that Crushy is tracking his ship parts and STEALS the big main cockpit piece. Crushy has to get it back at the end somehow.
