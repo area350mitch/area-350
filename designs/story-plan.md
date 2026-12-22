@@ -167,3 +167,4 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - After beating The Smile it feels over: ship fully fixed (8 legs + cockpit), Crushy tries to fly home.
 - A HUGE mothership covers the sky over Earth and takes control of his ship (tractor/control), so it stops flying.
 - A whole new story opens with a BIGGER villain (Part 2 of the saga / sequel). Villain + mothership designs TBD.
+- When the mothership beam lifts the ship, the orbs FIGHT it (flare, push back against the beam) before cut to black.
