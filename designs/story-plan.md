@@ -109,3 +109,6 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 ### Side missions between main missions (offered 2026-12-22)
 - Gas run (steal fuel at night, truck needs diesel), junkyard parts heist, steal SWAT radio to hear their plans, lure the CIA agent away with a fake trail, rescue a lost dog that becomes a companion, camper owner run-ins, night drive photo of Crushy on the news -> destroy the camera, test-fire range challenges, find the Smile's watcher drone and shoot it down, collect gun parts from a pawn shop, deliver a stolen part to the workbench, hide from a helicopter searchlight.
 - APPROVED side missions: all 10. #6 camper owner: only ONE time (one run-in), not recurring.
+### User idea: a good guy (2026-12-22)
+- Another being drops in somewhere in the story, a GOOD guy. One of the leg locations is a TRAP and he saves Crushy.
+- Suggested: the hangar (legs 5-6) is the trap (CIA + SWAT + Smile soldiers set it up together); the good guy crash lands earlier as a streak in the sky, then appears at the trap and saves Crushy. Design needed.
