@@ -192,3 +192,5 @@ Changes: 2nd orb circles Crushy's head once before landing on the gun; The Smile
 - Good guy designs G1 (tall white, gold visor) / G2 (old warrior, dented armor, silver arm) / G3 (hooded scout, one round eye). q9 S71-73.
 - PICKED: mothership MS1 The Crown Disc; Smile rebuilt C2 Tall Crown (bigger crown, bone horns, glowing brow shard).
 - NAME: the CIA agent = Agent Crane.
+- DECIDED (user): the GOOD GUY is BIGFOOT. The neon villain's name is CROSS MOUTH.
+- Proposed fit: Bigfoot is secretly from Crushy's world (or another stranded alien) who crashed in the Colorado forests long ago and has hidden ever since (that's why people only ever see blurry Bigfoot). Replaces the "streak in the sky" drop: instead, giant footprints and glimpses in the woods during early missions; at the hangar trap he smashes through and saves Crushy.
