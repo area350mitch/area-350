@@ -112,3 +112,9 @@ Bunker makeover (concrete, pipes, radio, workbench), better SWAT poses, brighter
 ### User idea: a good guy (2026-12-22)
 - Another being drops in somewhere in the story, a GOOD guy. One of the leg locations is a TRAP and he saves Crushy.
 - Suggested: the hangar (legs 5-6) is the trap (CIA + SWAT + Smile soldiers set it up together); the good guy crash lands earlier as a streak in the sky, then appears at the trap and saves Crushy. Design needed.
+### Big-picture additions (approved "add everything", 2026-12-22)
+- Why he left home: Crushy was out trying to GET the orb (the Spark). He only just learned about The Smile (didn't know him before Earth).
+- Crushy health system for fights; going down = wake up in bunker. Orb lore revealed slowly (3 orbs were one thing broken apart?). Mission log screen in bunker (legs x/8, side missions, next). Spark power per leg: shield, knockback pulse, see through walls, short hover, finally shooting from his arm. Music: creepy for creatures, chase for SWAT, calm bunker. Final fight in The Smile's ship as it lifts off. Ending: user decides.
+- Animations: idle (stretch, look at Spark, tap gauntlet), sleep in bunker + wake yawn, climb into truck, hit reaction + fall, victory hold-up after each leg, ship skeleton grows in bunker, CIA car follows with headlights off.
+- Changes: bunker = hub (missions start/end there), main missions at night, show The Smile less so each appearance hits harder.
+- Arc Pistol W2: orb sits on TOP of the gun (per W2 design).
