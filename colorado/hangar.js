@@ -7,7 +7,7 @@
   r.action = () => { const a = J.act || {}; if (!CUT && a.p4 === 3 && !a.p5 && Math.hypot(guy.x-9, guy.z) < 5) return ['Listen to the ship frame', () => { a.p5 = 1; saveJ(); tone([330, 392, 494, 587]); say('The frame hums. Two more legs answer, far away, under a curved metal roof where flying machines sleep.'); talk('A hangar. Of course they put it in a hangar.', 2); goal('Follow the signal to the old hangar'); }]; return a0.call(r); };
   r.start = () => { s0.call(r); if (J.act?.p5 === 2) { J.act.p5 = 3; J.act.legs = Math.max(J.act.legs || 0, 6); saveJ(); HG.chase = null;
     setTimeout(() => { say('Legs five and six click onto the frame. Six of eight.'); talk('Six. Two more and she flies.', 2); tone([523, 659, 784, 1047]); }, 900);
-    setTimeout(() => { if (!R_) return; radioHiss(); say('The Smile, in the static: “Six. Two more, little thief.”'); setTimeout(() => { radioHiss(); goal('Next: legs 7 and 8 (coming soon)'); talk('He keeps watching. Let him.', 2); }, 2600); }, 4200); } };
+    setTimeout(() => { if (!R_) return; radioHiss(); say('The Smile, in the static: “Six. Two more, little thief.”'); setTimeout(() => { radioHiss(); goal('Listen to the ship frame again'); talk('He keeps watching. Let him.', 2); }, 2600); }, 4200); } };
   return r; }; }
 /* ---------- where the hangar is: a flat, open spot off a road ---------- */
 const HG = { f: null, find: 0, g: [], cams: [], sus: 0, alarm: 0, t: 0, chase: null, arr: 0, ey: 0 };
