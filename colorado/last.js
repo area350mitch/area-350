@@ -9,7 +9,7 @@ const P6 = { f: {}, find: {}, tr: null, news: 0, dr: [] };
     if (!CUT && a.p6 >= 7 && Math.hypot(guy.x-9, guy.z) < 5) return ['Look at the ship', () => say('All eight legs. The frame hums and glows. It is waiting for something.')]; return a0.call(r); };
   r.start = () => { s0.call(r); if (J.act?.p6 === 6) { J.act.p6 = 7; J.act.legs = 8; saveJ();
     setTimeout(() => { say('Legs seven and eight click on. The frame shudders, and light runs down every leg. Eight of eight.'); talk('She is awake. My ship is awake.', 3); tone([523, 659, 784, 1047, 1319]); if (au) noiseHit(60, .5, 1.2, 3, 'lowpass'); }, 900);
-    setTimeout(() => { if (!R_) return; radioHiss(); $('qface')?.classList.add('on', 'glitch'); say('The Smile, in the static: “Finally. Now bring it to me.”'); setTimeout(() => { $('qface')?.classList.remove('on', 'glitch'); radioHiss(); goal('Next: the finale (coming soon)'); talk('Not a chance.', 2); }, 3000); }, 5200); } };
+    setTimeout(() => { if (!R_) return; radioHiss(); $('qface')?.classList.add('on', 'glitch'); say('The Smile, in the static: “Finally. Now bring it to me.”'); setTimeout(() => { $('qface')?.classList.remove('on', 'glitch'); radioHiss(); goal('Walk to the ship and charge it'); talk('Not a chance.', 2); }, 3000); }, 5200); } };
   r.glass = (t, c) => { g0?.call(r, t, c); if (!(J.act?.p6 >= 7)) return; const k = .6+.4*Math.sin(t*2.2); glowAt(c, 9, 1.8, 0, 3.6, [.35, .9, 1], .18*k); for (let i = 0; i < 8; i++) { const a2 = i/8*6.283+.39; glowAt(c, 9+Math.cos(a2)*2.6, 2.6, Math.sin(a2)*2.6, .5, [.4, .95, 1], .5*k); } };
   return r; }; }
 /* ---------- places on the map ---------- */
